@@ -67,9 +67,9 @@ class LeagueConfigPoints {
     this.#played = 0
     this.#perSet = 0
     this.#win = 3
-    this.#winByOne = 0
+    this.#winByOne = 2
     this.#lose = 0
-    this.#loseByOne = 0
+    this.#loseByOne = 1
     this.#forfeit = 0
     this.#leagueConfig = leagueConfig
   }

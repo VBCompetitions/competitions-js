@@ -64,6 +64,16 @@ describe('competition', () => {
         assert.equal(savedCompetition.getNotes(), null)
     })
 
+    it('testCompetitionSaveCompetitionWithDescription', async () =>  {
+        const competitionJSON = await readFile(new URL(path.join('competitions', 'competition-with-description.json'), import.meta.url), { encoding: 'utf8' })
+        const competition = await Competition.loadFromCompetitionJSON(competitionJSON)
+        competition.setName('Saved Competition')
+        const serializedData = JSON.stringify(competition.serialize())
+        const savedCompetition = await Competition.loadFromCompetitionJSON(serializedData)
+        assert.equal(competition.getDescription()[0], 'This is a description')
+        assert.equal(savedCompetition.getDescription()[0], 'This is a description')
+    })
+
     it('testCompetitionSaveCompetitionWithPlayers', async () => {
         const competitionJSON = await readFile(new URL(path.join('players', 'players.json'), import.meta.url), { encoding: 'utf8' })
         const competition = await Competition.loadFromCompetitionJSON(competitionJSON)

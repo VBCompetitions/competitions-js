@@ -407,7 +407,7 @@ class ClubContact extends Contact {
    * @param {Array<string>} roles The roles of this contact within the club
    */
   constructor (club, id, roles) {
-    if (!(club instanceof Club)) {
+    if (!(club instanceof Club$1)) {
       throw new Error(`club contacts can only be attached to clubs, ${club.constructor.name} given`)
     }
 
@@ -427,6 +427,8 @@ class ClubContact extends Contact {
     return this.#club
   }
 }
+
+var ClubContact$1 = ClubContact;
 
 class Club {
   /**
@@ -522,7 +524,7 @@ class Club {
   loadFromData (clubData) {
     if (Object.hasOwn(clubData, 'contacts')) {
       clubData.contacts.forEach(contactData => {
-        this.addContact((new ClubContact(this, contactData.id, contactData.roles)).loadFromData(contactData));
+        this.addContact((new ClubContact$1(this, contactData.id, contactData.roles)).loadFromData(contactData));
       });
     }
 
@@ -602,7 +604,7 @@ class Club {
    * @throws {Error} If a contact with a duplicate ID within the club is added
    */
   addContact (contact) {
-    if (!(contact instanceof ClubContact)) {
+    if (!(contact instanceof ClubContact$1)) {
       throw new Error(`clubs can only have club contacts, ${contact.constructor.name} given`)
     }
     if (this.hasContact(contact.getID())) {
@@ -754,7 +756,9 @@ class Club {
   }
 }
 
-var e={d:(t,i)=>{for(var n in i)e.o(i,n)&&!e.o(t,n)&&Object.defineProperty(t,n,{enumerable:!0,get:i[n]});},o:(e,t)=>Object.prototype.hasOwnProperty.call(e,t)},t={};e.d(t,{f:()=>i});const i=JSON.parse('{"$schema":"http://json-schema.org/draft-07/schema#","$id":"https://github.com/monkeysppp/VBCompetitions-schema/tree/1.0.0","title":"Definition of a Volleyball Competition","description":"This document contains the teams, the competition structure, the matches and the results of a volleyball competition","type":"object","properties":{"version":{"description":"The version of schema that the document conforms to.  Defaults to 1.0.0","type":"string","default":"1.0.0","enum":["1.0.0"]},"metadata":{"description":"A list of key-value pairs representing metadata about the competition, where each key must be unique. This can be used for functionality such as associating a competition with a season, and searching for competitions with matching metadata","type":"array","minItems":1,"maxItems":1000,"items":{"description":"A key-value pair","type":"object","additionalProperties":false,"properties":{"key":{"description":"The key for a metadata entry.  The key must be unique within the Competition","type":"string","minLength":1,"maxLength":100},"value":{"description":"The value for a metadata entry.  Note that this must be a string, so values such as \\"true\\", \\"false\\" or \\"null\\" must be represented as a string","type":"string","minLength":1,"maxLength":1000}},"required":["key","value"]}},"name":{"description":"A name for the competition","type":"string","minLength":1,"maxLength":10000},"contacts":{"description":"A list of contact details for the competition","type":"array","items":{"description":"A single contact for the competition","type":"object","additionalProperties":false,"properties":{"id":{"description":"A unique ID for this contact, e.g. \'Contact1\'.  This must be unique within the competition.  It must contain only ASCII printable characters excluding \\" : { } ? =","type":"string","minLength":1,"maxLength":100,"pattern":"^((?![\\":{}?=])[\\\\x20-\\\\x7F])+$"},"name":{"description":"The name of this contact","type":"string","minLength":1,"maxLength":1000},"notes":{"description":"Free form string to add notes about a contact.  This can be used for arbitrary content that various implementations can use","type":"string","minLength":1},"roles":{"description":"The roles of this contact within the competition","type":"array","minItems":1,"uniqueItems":true,"items":{"description":"A role of this contact","type":"string","enum":["director","fixtures","logistics","communications","officials","results","marketing","safety","volunteer","welfare","hospitality","ceremonies","secretary","treasurer","medic"]}},"emails":{"description":"The email addresses for this contact","type":"array","minItems":1,"uniqueItems":true,"items":{"description":"An email address for this contact","type":"string","format":"email","minLength":3}},"phones":{"description":"The telephone numbers for this contact","type":"array","minItems":1,"uniqueItems":true,"items":{"description":"A telephone number for this contact","type":"string","minLength":1,"maxLength":50}}},"required":["id","roles"]}},"notes":{"description":"Free form string to add notes about the competition.  This can be used for arbitrary content that various implementations can use","type":"string","minLength":1},"clubs":{"description":"A list of clubs that the teams are in","type":"array","items":{"description":"A club definition","type":"object","additionalProperties":false,"properties":{"id":{"description":"An ID for the club, e.g. \'CLUB1\'.  This must be unique within the competition.  It must contain only ASCII printable characters excluding \\" : { } ? =","type":"string","minLength":1,"maxLength":100,"pattern":"^((?![\\":{}?=])[\\\\x20-\\\\x7F])+$"},"name":{"description":"The name for the club","type":"string","minLength":1,"maxLength":1000},"contacts":{"description":"A list of contact details for the club","type":"array","items":{"description":"A single contact for the club","type":"object","additionalProperties":false,"properties":{"id":{"description":"A unique ID for this contact, e.g. \'CL1Contact1\'.  This must be unique within the club.  It must contain only ASCII printable characters excluding \\" : { } ? =","type":"string","minLength":1,"maxLength":100,"pattern":"^((?![\\":{}?=])[\\\\x20-\\\\x7F])+$"},"name":{"description":"The name of this contact","type":"string","minLength":1,"maxLength":1000},"notes":{"description":"Free form string to add notes about a contact.  This can be used for arbitrary content that various implementations can use","type":"string","minLength":1},"roles":{"description":"The roles of this contact within the club","type":"array","minItems":1,"uniqueItems":true,"items":{"description":"A role of this contact","type":"string","enum":["chair","vice","treasurer","secretary","welfare","communications","marketing","volunteer","logistics","coaching"]}},"emails":{"description":"The email addresses for this contact","type":"array","minItems":1,"uniqueItems":true,"items":{"description":"An email address for this contact","type":"string","format":"email","minLength":3}},"phones":{"description":"The telephone numbers for this contact","type":"array","minItems":1,"uniqueItems":true,"items":{"description":"A telephone number for this contact","type":"string","minLength":1,"maxLength":50}}},"required":["id","roles"]}},"notes":{"description":"Free form string to add notes about a club.  This can be used for arbitrary content that various implementations can use","type":"string","minLength":1}},"required":["id","name"]}},"teams":{"description":"The list of all teams in this competition","type":"array","items":{"description":"A team definition","type":"object","additionalProperties":false,"properties":{"id":{"description":"An ID for the team, e.g. \'TM1\'.  This is used in the rest of the instance document to specify the team so must be unique within the competition.  It must contain only ASCII printable characters excluding \\" : { } ? =","type":"string","minLength":1,"maxLength":100,"pattern":"^((?![\\":{}?=])[\\\\x20-\\\\x7F])+$"},"name":{"description":"The name for the team","type":"string","minLength":1,"maxLength":1000},"contacts":{"description":"A list of contact details for a team","type":"array","items":{"description":"A single contact for a team","type":"object","additionalProperties":false,"properties":{"id":{"description":"A unique ID for this contact, e.g. \'TM1Contact1\'.  This must be unique within the team.  It must contain only ASCII printable characters excluding \\" : { } ? =","type":"string","minLength":1,"maxLength":100,"pattern":"^((?![\\":{}?=])[\\\\x20-\\\\x7F])+$"},"name":{"description":"The name of this contact","type":"string","minLength":1,"maxLength":1000},"notes":{"description":"Free form string to add notes about a contact.  This can be used for arbitrary content that various implementations can use","type":"string","minLength":1},"roles":{"description":"The roles of this contact within the team","type":"array","minItems":1,"uniqueItems":true,"items":{"description":"A role of this contact","type":"string","enum":["secretary","treasurer","manager","captain","coach","assistantCoach","medic"]}},"emails":{"description":"The email addresses for this contact","type":"array","minItems":1,"uniqueItems":true,"items":{"description":"An email address for this contact","type":"string","format":"email","minLength":3}},"phones":{"description":"The telephone numbers for this contact","type":"array","minItems":1,"uniqueItems":true,"items":{"description":"A telephone number for this contact","type":"string","minLength":1,"maxLength":50}}},"required":["id","roles"]}},"club":{"description":"The ID of the club this team is in","type":"string","minLength":1,"maxLength":100},"notes":{"description":"Free form string to add notes about a team.  This can be used for arbitrary content that various implementations can use","type":"string","minLength":1}},"required":["id","name"]}},"players":{"description":"A list of players","type":"array","items":{"description":"A single player","type":"object","additionalProperties":false,"properties":{"id":{"description":"A unique ID for this player. This may be the player\'s registration number.  This must be unique within the competition.  It must contain only ASCII printable characters excluding \\" : { } ? =","type":"string","minLength":1,"maxLength":100,"pattern":"^((?![\\":{}?=])[\\\\x20-\\\\x7F])+$"},"name":{"description":"The name of this contact","type":"string","minLength":1,"maxLength":1000},"number":{"description":"The player\'s shirt number","type":"integer","minimum":1},"teams":{"description":"An ordered list of teams the player is/has been registered for in this competition, in the order that they have been registered (and therefore transferred in the case of more than one entry).  A player can only be registered with one team at any time within this competition, meaning that if there are multiple teams listed, either all but the last entry MUST have an \\"until\\" value, or there must be no \\"from\\" or \\"until\\" values in any entry","type":"array","items":{"description":"A Player\'s team registration entry, linking them to the specified team, potentially for the time period covered by \\"from\\" to \\"until\\"","type":"object","additionalProperties":false,"properties":{"id":{"description":"The team ID that the player is/was registered with","type":"string","minLength":1,"maxLength":100,"pattern":"^((?![\\":{}?=])[\\\\x20-\\\\x7F])+$"},"from":{"description":"The date from which the player is/was registered with this team.  When this is not present, there should not be any \\"from\\" or \\"until\\" values in any entry in this player\'s \\"teams\\" array","type":"string","format":"date"},"until":{"description":"The date up to which the player was registered with this team.  When a \\"from\\" date is specified and this is not, it should be taken that a player is still registered with this team","type":"string","format":"date"},"notes":{"description":"Free form string to add notes about this player\'s team entry.  This can be used for arbitrary content that various implementations can use","type":"string","minLength":1}},"required":["id"]}},"notes":{"description":"Free form string to add notes about the player.  This can be used for arbitrary content that various implementations can use","type":"string","minLength":1}},"required":["id","name"]}},"stages":{"description":"The stages of the competition.  Stages are phases of a competition that happen in order.  There may be only one stage (e.g. for a flat league) or multiple in sequence (e.g. for a tournament with pools, then crossovers, then finals)","type":"array","items":{"description":"A single competition stage","type":"object","additionalProperties":false,"properties":{"id":{"description":"A unique ID for this stage, e.g. \'LG\'.  It must contain only ASCII printable characters excluding \\" : { } ? =","type":"string","minLength":1,"maxLength":100,"pattern":"^((?![\\":{}?=])[\\\\x20-\\\\x7F])+$"},"name":{"description":"Descriptive title for the stage, e.g. \'Pools\'","type":"string","minLength":1,"maxLength":1000},"notes":{"description":"Free form string to add notes about this stage.  This can be used for arbitrary content that various implementations can use","type":"string","minLength":1},"description":{"description":"An array of string values as a verbose description of the nature of the stage, e.g. \'The first stage of the competition will consist of separate pools, where....\'","type":"array","items":{"description":"A part of the description of this stage","type":"string","minLength":1}},"groups":{"description":"The groups within a stage of the competition.  There may be only one group (e.g. for a flat league) or multiple in parallel (e.g. pool 1, pool 2)","type":"array","items":{"description":"A group within this stage of the competition","type":"object","additionalProperties":false,"properties":{"id":{"description":"A unique ID for this group, e.g. \'P1\'.  It must contain only ASCII printable characters excluding \\" : { } ? =","type":"string","minLength":1,"maxLength":100,"pattern":"^((?![\\":{}?=])[\\\\x20-\\\\x7F])+$"},"name":{"description":"Descriptive title for the group, e.g. \'Pool 1\'","type":"string","minLength":1,"maxLength":1000},"notes":{"description":"Free form string to add notes about this group.  This can be used for arbitrary content that various implementations can use","type":"string","minLength":1},"description":{"description":"An array of string values as a verbose description of the nature of the group, e.g. \'For the pool stage, teams will play each other once, with the top 2 teams going through to....\'","type":"array","items":{"description":"A part of the description of this stage","type":"string","minLength":1}},"type":{"description":"The type of competition applying to this group, which may dictate how the results are processed.  If this has the value \'league\' then the property \'league\' must be defined","type":"string","enum":["league","crossover","knockout"]},"knockout":{"description":"Configuration for the knockout group","type":"object","additionalProperties":false,"properties":{"standing":{"description":"Configuration for the knockout group","type":"array","items":{"description":"An ordered mapping from a position to a team ID","type":"object","additionalProperties":false,"properties":{"position":{"description":"The text description of the position, e.g. \\"1st\\", \\"2nd\\".  Having this field allows multiple teams to have the same \\"position\\", for example if there are no play-off games then two entries can have the value \\"3rd\\"","type":"string","minLength":1},"id":{"description":"The identifier for the team.  This must be a team reference (see the documentation), for example for the team in \\"1st\\", this would refer to the winner of the final in this stage->group","type":"string","minLength":1}},"required":["position","id"]},"minItems":1}},"required":["standing"]},"league":{"description":"Configuration for the league","type":"object","additionalProperties":false,"properties":{"ordering":{"description":"An array of parameters that define how the league positions are worked out, where the array position determines the precedence of that parameter, e.g. [ \\"PTS\\", \\"SD\\" ] means that league position is determined by league points, with ties decided by set difference.  Valid parameters are \'PTS\'=league points, \'WINS\'=wins, \'LOSSES\'=losses, \'H2H\'=head to head, PF\'=points for, \'PA\'=points against, \'PD\'=points difference, \'SF\'=sets for, \'SA\'=sets against, \'SD\'=set difference, \'BP\'=bonus points, \'PP\'=penalty points.  When comparing teams, a higher value for a parameter results in a higher league position except when comparing \'LOSSES\', \'PA\', \'SA\', and \'PP\' (where a lower value results in a higher league position).  Note that \'H2H\' only considers wins and losses between two teams; this means that, depending on whether draws are allowed or whether teams play each other multiple times, the head to head comparison may not be able to distinguish between two teams","type":"array","items":{"description":"A parameter that defines the league position","type":"string","enum":["PTS","WINS","LOSSES","H2H","PF","PA","PD","SF","SA","SD","BP","PP"]},"minItems":1},"points":{"description":"Properties defining how to calculate the league points based on match results","type":"object","additionalProperties":false,"properties":{"played":{"description":"Number of league points for playing the match.  Note that a forfeit counts as a \\"played\\" match, so if this has a non-zero value and the desire is for a forfeit to yield zero points then the \\"forfeit\\" value should be set to the same as this value","type":"integer","default":0},"perSet":{"description":"Number of league points for each set won","type":"integer","default":0},"win":{"description":"Number of league points for winning (by 2 sets or more if playing sets)","type":"integer","default":3},"winByOne":{"description":"Number of league points for winning by 1 set","type":"integer","default":0},"lose":{"description":"Number of league points for losing (by 2 sets or more if playing sets)","type":"integer","default":0},"loseByOne":{"description":"Number of league points for losing by 1 set","type":"integer","default":0},"forfeit":{"description":"Number of league penalty points for forfeiting a match.  This should be a positive number and will be subtracted from a team\'s league points for each forfeited match","type":"integer","default":0}}}},"required":["ordering","points"]},"matchType":{"description":"Are the matches played in sets or continuous points.  If this has the value \'sets\' then the property \'sets\' must be defined","type":"string","enum":["sets","continuous"]},"sets":{"description":"Configuration defining the nature of a set","type":"object","additionalProperties":false,"properties":{"maxSets":{"description":"The maximum number of sets that could be played, often known as \'best of\', e.g. if this has the value \'5\' then the match is played as \'best of 5 sets\'","type":"integer","default":5,"minimum":1},"setsToWin":{"description":"The number of sets that must be won to win the match.  This is usually one more than half the \'maxSets\', but may be needed if draws are allowed, e.g. if a competition dictates that exactly 2 sets must be played (by setting \'maxSets\' to \'2\') and that draws are allowed, then \'setsToWin\' should still be set to \'2\' to indicate that 2 sets are needed to win the match","type":"integer","default":3,"minimum":1},"clearPoints":{"description":"The number of points lead that the winning team must have, e.g. if this has the value \'2\' then teams must \'win by 2 clear points\'.  Note that if \'maxPoints\' has a value then that takes precedence, i.e. if \'maxPoints\' is set to \'35\' then a team can win \'35-34\' irrespective of the value of \'clearPoints\'","type":"integer","default":2,"minimum":1},"minPoints":{"description":"The minimum number of points that either team must score for a set to count as valid.  Usually only used for time-limited matches","type":"integer","default":1,"minimum":1},"pointsToWin":{"description":"The minimum number of points required to win all but the last set","type":"integer","default":25,"minimum":1},"lastSetPointsToWin":{"description":"The minimum number of points required to win the last set","type":"integer","default":15,"minimum":1},"maxPoints":{"description":"The upper limit of points that can be scored in a set","type":"integer","default":1000,"minimum":1},"lastSetMaxPoints":{"description":"The upper limit of points that can be scored in the last set","type":"integer","default":1000,"minimum":1}}},"drawsAllowed":{"description":"Sets whether drawn matches are allowed","default":false,"type":"boolean"},"matches":{"$ref":"#/$defs/matches"}},"allOf":[{"if":{"properties":{"type":{"const":"league"}},"required":["type"]},"then":{"required":["league"]}},{"if":{"properties":{"type":{"const":"crossover"}},"required":["type"]},"then":{"anyOf":[{"properties":{"drawsAllowed":{"enum":[false]}}},{"not":{"required":["drawsAllowed"]}}]}},{"if":{"properties":{"type":{"const":"knockout"}},"required":["type"]},"then":{"anyOf":[{"properties":{"drawsAllowed":{"enum":[false]}}},{"not":{"required":["drawsAllowed"]}}]}},{"if":{"properties":{"matchType":{"const":"continuous"}},"required":["matchType"]},"then":{"properties":{"matches":{"type":"array","items":{"type":"object","properties":{"homeTeam":{"type":"object","properties":{"scores":{"type":"array","maxItems":1}}},"awayTeam":{"type":"object","properties":{"scores":{"type":"array","maxItems":1}}}}}}},"allOf":[{"not":{"required":["sets"]}}]}},{"if":{"properties":{"matchType":{"const":"continuous"}},"required":["matchType"]},"then":{"allOf":[{"not":{"required":["sets"]}}]}},{"if":{"properties":{"matchType":{"const":"continuous"},"matches":{"type":"array","items":{"type":"object","properties":{"type":{"const":"match"}}}}},"required":["matchType"]},"then":{"properties":{"matches":{"type":"array","items":{"type":"object","required":["complete"]}}}}}],"required":["id","type","matchType","matches"]}},"ifUnknown":{"description":"It can be useful to still present something to the user about the later stages of a competition, even if the teams playing in that stage is not yet known.  This defines what should be presented in any application handling this competition\'s data in such cases","type":"object","additionalProperties":false,"properties":{"description":{"description":"An array of string values to be presented in the case that the teams in this stage are not yet known, typically as an explanation of what this stage will contain (e.g. \'The crossover games will be between the top two teams in each pool\')","type":"array","items":{"description":"A part of the description of this stage","type":"string","minLength":1}},"matches":{"$ref":"#/$defs/matches"}},"required":["description"]}},"required":["id","groups"]}}},"required":["name","teams","stages"],"$defs":{"team":{"description":"A team playing in the match","type":"object","additionalProperties":false,"properties":{"id":{"description":"The identifier for the team.  This can either be a team ID or a team reference (see the documentation)","type":"string","minLength":1,"maxLength":1000},"scores":{"description":"The array of set scores.  If the matchType is \'continuous\' then only the first value in the array is used","type":"array","items":{"description":"The set score","type":"integer","minimum":0}},"mvp":{"description":"This team\'s most valuable player award.  This can either be a name or a reference to a player ID.  A reference takes the form {PLAYER_ID}","type":"string","minLength":1},"forfeit":{"description":"Did this team forfeit the match","type":"boolean","default":false},"bonusPoints":{"description":"Does this team get any bonus points in the league.  This is separate from any league points calculated from the match result, and is added to their league points","type":"integer","default":0,"minimum":0},"penaltyPoints":{"description":"Does this team receive any penalty points in the league.  This is separate from any league points calculated from the match result, and is subtracted from their league points","type":"integer","default":0,"minimum":0},"notes":{"description":"Free form string to add notes about the team relating to this match.  This can be used for arbitrary content that various implementations can use","type":"string","minLength":1},"players":{"description":"The list of players from this team that played in this match.  This can be either a player\'s name or a reference to a player ID","type":"array","items":{"description":"Either the name of the player or a reference to a player ID.  A reference takes the form {PLAYER_ID}.  Not all entries need to be references, meaning that the document can allow a mix of registered players with a player ID, and unregistered players indicated just by name","type":"string","minLength":1}}},"required":["id","scores"]},"matches":{"description":"An array of matches (or breaks in play) in this group.  Note that a team ID and each unique team references can ony appear in one group, i.e. a team cannot play in multiple groups in a stage; if they did then those two groups would technically be the same group","type":"array","items":{"oneOf":[{"description":"A match between two teams","type":"object","additionalProperties":false,"properties":{"id":{"description":"An identifier for this match, i.e. a match number.  It must contain only ASCII printable characters excluding \\" : { } ? =","type":"string","minLength":1,"maxLength":100,"pattern":"^((?![\\":{}?=])[\\\\x20-\\\\x7F])+$"},"court":{"description":"The court that a match takes place on","type":"string","minLength":1,"maxLength":1000},"venue":{"description":"The venue that a match takes place at","type":"string","minLength":1,"maxLength":10000},"type":{"description":"The type of match, i.e. \'match\'","type":"string","enum":["match"]},"date":{"description":"The date of the match in the format YYYY-MM-DD","type":"string","format":"date"},"warmup":{"description":"The start time for the warmup in the format HH:mm using a 24 hour clock","type":"string","pattern":"^([0-1][0-9]|2[0-3]):[0-5][0-9]$"},"start":{"description":"The start time for the match in the format HH:mm using a 24 hour clock","type":"string","pattern":"^([0-1][0-9]|2[0-3]):[0-5][0-9]$"},"duration":{"description":"The maximum duration of the match in the format HH:mm","type":"string","pattern":"^[0-9]+:[0-5][0-9]$"},"complete":{"description":"Whether the match is complete.  This must be set when a match has a \\"duration\\" or when the matchType is \\"continuous\\".  What about a \\"continuous\\" match with no \\"duration\\" and a target score?  This can be represented by a \\"sets\\" match with \\"maxSets\\" = 1","type":"boolean"},"homeTeam":{"$ref":"#/$defs/team","description":"The \'home\' team for the match"},"awayTeam":{"$ref":"#/$defs/team","description":"The \'away\' team for the match"},"officials":{"oneOf":[{"description":"The officials for this match","type":"object","additionalProperties":false,"properties":{"team":{"description":"The team assigned to referee the match.  This can either be a team ID or a team reference","type":"string","minLength":1,"maxLength":1000}},"required":["team"]},{"description":"The officials for this match","type":"object","additionalProperties":false,"properties":{"first":{"description":"The first referee","type":"string","minLength":1},"second":{"description":"The second referee","type":"string","minLength":1},"challenge":{"description":"The challenge referee, responsible for resolving challenges from the teams","type":"string","minLength":1},"assistantChallenge":{"description":"The assistant challenge referee, who assists the challenge referee","type":"string","minLength":1},"reserve":{"description":"The reserve referee","type":"string","minLength":1},"scorer":{"description":"The scorer","type":"string","minLength":1},"assistantScorer":{"description":"The assistant scorer","type":"string","minLength":1},"linespersons":{"description":"The list of linespersons","type":"array","maxItems":4,"items":{"description":"A linesperson","type":"string","minLength":1}},"ballCrew":{"description":"The list of people in charge of managing the game balls","type":"array","maxItems":100,"items":{"description":"A ball person","type":"string","minLength":1}}},"required":["first"]}]},"mvp":{"description":"A most valuable player award for the match. This can either be a name or a reference to a player ID.  A reference takes the form {PLAYER_ID}","type":"string","minLength":1,"maxLength":203},"manager":{"oneOf":[{"description":"The court manager in charge of this match","type":"string","minLength":1,"maxLength":1000},{"description":"The court managers for this match","type":"object","additionalProperties":false,"properties":{"team":{"description":"The team assigned to manage the match.  This can either be a team ID or a team reference","type":"string","minLength":1,"maxLength":1000}},"required":["team"]}]},"friendly":{"description":"Whether the match is a friendly.  These matches do not contribute toward a league position.  If a team only participates in friendly matches then they are not included in the league table at all","type":"boolean","default":false},"notes":{"description":"Free form string to add notes about a match","type":"string","minLength":1}},"dependencies":{"duration":["complete"]},"required":["id","type","homeTeam","awayTeam"]},{"description":"A break in play, possibly while other matches are going on in other competitions running in parallel","type":"object","additionalProperties":false,"properties":{"type":{"description":"The type of match, i.e. \'break\'","type":"string","enum":["break"]},"start":{"description":"The start time for the break in the format HH:mm using a 24 hour clock","type":"string","pattern":"^([0-1][0-9]|2[0-3]):[0-5][0-9]$"},"date":{"description":"The date of the break in the format YYYY-MM-DD","type":"string","format":"date"},"duration":{"description":"The duration of the break","type":"string","pattern":"^[0-9]+:[0-5][0-9]$"},"name":{"description":"The name for the break, e.g. \'Lunch break\'","default":"Break","type":"string","minLength":1,"maxLength":1000}},"required":["type"]}]}}}}');var n=t.f;
+var Club$1 = Club;
+
+let e=/*#__PURE__*/JSON.parse('{"$schema":"http://json-schema.org/draft-07/schema#","$id":"https://github.com/monkeysppp/VBCompetitions-schema/tree/1.0.0","title":"Definition of a Volleyball Competition","description":"This document contains the teams, the competition structure, the matches and the results of a volleyball competition","type":"object","properties":{"version":{"description":"The version of schema that the document conforms to.  Defaults to 1.0.0","type":"string","default":"1.0.0","enum":["1.0.0"]},"metadata":{"description":"A list of key-value pairs representing metadata about the competition, where each key must be unique. This can be used for functionality such as associating a competition with a season, and searching for competitions with matching metadata","type":"array","minItems":1,"maxItems":1000,"items":{"description":"A key-value pair","type":"object","additionalProperties":false,"properties":{"key":{"description":"The key for a metadata entry.  The key must be unique within the Competition","type":"string","minLength":1,"maxLength":100},"value":{"description":"The value for a metadata entry.  Note that this must be a string, so values such as \\"true\\", \\"false\\" or \\"null\\" must be represented as a string","type":"string","minLength":1,"maxLength":1000}},"required":["key","value"]}},"name":{"description":"A name for the competition","type":"string","minLength":1,"maxLength":10000},"description":{"description":"An array of string values as a verbose description of the nature of the competition, e.g. \'The men\'s cup tournament for the region\'","type":"array","items":{"description":"A part of the description of this competition","type":"string","minLength":1}},"contacts":{"description":"A list of contact details for the competition","type":"array","items":{"description":"A single contact for the competition","type":"object","additionalProperties":false,"properties":{"id":{"description":"A unique ID for this contact, e.g. \'Contact1\'.  This must be unique within the competition.  It must contain only ASCII printable characters excluding \\" : { } ? =","type":"string","minLength":1,"maxLength":100,"pattern":"^((?![\\":{}?=])[\\\\x20-\\\\x7F])+$"},"name":{"description":"The name of this contact","type":"string","minLength":1,"maxLength":1000},"notes":{"description":"Free form string to add notes about a contact.  This can be used for arbitrary content that various implementations can use","type":"string","minLength":1},"roles":{"description":"The roles of this contact within the competition","type":"array","minItems":1,"uniqueItems":true,"items":{"description":"A role of this contact","type":"string","enum":["director","fixtures","logistics","communications","officials","results","marketing","safety","volunteer","welfare","hospitality","ceremonies","secretary","treasurer","medic"]}},"emails":{"description":"The email addresses for this contact","type":"array","minItems":1,"uniqueItems":true,"items":{"description":"An email address for this contact","type":"string","format":"email","minLength":3}},"phones":{"description":"The telephone numbers for this contact","type":"array","minItems":1,"uniqueItems":true,"items":{"description":"A telephone number for this contact","type":"string","minLength":1,"maxLength":50}}},"required":["id","roles"]}},"notes":{"description":"Free form string to add notes about the competition.  This can be used for arbitrary content that various implementations can use","type":"string","minLength":1},"clubs":{"description":"A list of clubs that the teams are in","type":"array","items":{"description":"A club definition","type":"object","additionalProperties":false,"properties":{"id":{"description":"An ID for the club, e.g. \'CLUB1\'.  This must be unique within the competition.  It must contain only ASCII printable characters excluding \\" : { } ? =","type":"string","minLength":1,"maxLength":100,"pattern":"^((?![\\":{}?=])[\\\\x20-\\\\x7F])+$"},"name":{"description":"The name for the club","type":"string","minLength":1,"maxLength":1000},"contacts":{"description":"A list of contact details for the club","type":"array","items":{"description":"A single contact for the club","type":"object","additionalProperties":false,"properties":{"id":{"description":"A unique ID for this contact, e.g. \'CL1Contact1\'.  This must be unique within the club.  It must contain only ASCII printable characters excluding \\" : { } ? =","type":"string","minLength":1,"maxLength":100,"pattern":"^((?![\\":{}?=])[\\\\x20-\\\\x7F])+$"},"name":{"description":"The name of this contact","type":"string","minLength":1,"maxLength":1000},"notes":{"description":"Free form string to add notes about a contact.  This can be used for arbitrary content that various implementations can use","type":"string","minLength":1},"roles":{"description":"The roles of this contact within the club","type":"array","minItems":1,"uniqueItems":true,"items":{"description":"A role of this contact","type":"string","enum":["chair","vice","treasurer","secretary","welfare","communications","marketing","volunteer","logistics","coaching"]}},"emails":{"description":"The email addresses for this contact","type":"array","minItems":1,"uniqueItems":true,"items":{"description":"An email address for this contact","type":"string","format":"email","minLength":3}},"phones":{"description":"The telephone numbers for this contact","type":"array","minItems":1,"uniqueItems":true,"items":{"description":"A telephone number for this contact","type":"string","minLength":1,"maxLength":50}}},"required":["id","roles"]}},"notes":{"description":"Free form string to add notes about a club.  This can be used for arbitrary content that various implementations can use","type":"string","minLength":1}},"required":["id","name"]}},"teams":{"description":"The list of all teams in this competition","type":"array","items":{"description":"A team definition","type":"object","additionalProperties":false,"properties":{"id":{"description":"An ID for the team, e.g. \'TM1\'.  This is used in the rest of the instance document to specify the team so must be unique within the competition.  It must contain only ASCII printable characters excluding \\" : { } ? =","type":"string","minLength":1,"maxLength":100,"pattern":"^((?![\\":{}?=])[\\\\x20-\\\\x7F])+$"},"name":{"description":"The name for the team","type":"string","minLength":1,"maxLength":1000},"contacts":{"description":"A list of contact details for a team","type":"array","items":{"description":"A single contact for a team","type":"object","additionalProperties":false,"properties":{"id":{"description":"A unique ID for this contact, e.g. \'TM1Contact1\'.  This must be unique within the team.  It must contain only ASCII printable characters excluding \\" : { } ? =","type":"string","minLength":1,"maxLength":100,"pattern":"^((?![\\":{}?=])[\\\\x20-\\\\x7F])+$"},"name":{"description":"The name of this contact","type":"string","minLength":1,"maxLength":1000},"notes":{"description":"Free form string to add notes about a contact.  This can be used for arbitrary content that various implementations can use","type":"string","minLength":1},"roles":{"description":"The roles of this contact within the team","type":"array","minItems":1,"uniqueItems":true,"items":{"description":"A role of this contact","type":"string","enum":["secretary","treasurer","manager","captain","coach","assistantCoach","medic"]}},"emails":{"description":"The email addresses for this contact","type":"array","minItems":1,"uniqueItems":true,"items":{"description":"An email address for this contact","type":"string","format":"email","minLength":3}},"phones":{"description":"The telephone numbers for this contact","type":"array","minItems":1,"uniqueItems":true,"items":{"description":"A telephone number for this contact","type":"string","minLength":1,"maxLength":50}}},"required":["id","roles"]}},"club":{"description":"The ID of the club this team is in","type":"string","minLength":1,"maxLength":100},"notes":{"description":"Free form string to add notes about a team.  This can be used for arbitrary content that various implementations can use","type":"string","minLength":1}},"required":["id","name"]}},"players":{"description":"A list of players","type":"array","items":{"description":"A single player","type":"object","additionalProperties":false,"properties":{"id":{"description":"A unique ID for this player. This may be the player\'s registration number.  This must be unique within the competition.  It must contain only ASCII printable characters excluding \\" : { } ? =","type":"string","minLength":1,"maxLength":100,"pattern":"^((?![\\":{}?=])[\\\\x20-\\\\x7F])+$"},"name":{"description":"The name of this contact","type":"string","minLength":1,"maxLength":1000},"number":{"description":"The player\'s shirt number","type":"integer","minimum":1},"teams":{"description":"An ordered list of teams the player is/has been registered for in this competition, in the order that they have been registered (and therefore transferred in the case of more than one entry).  A player can only be registered with one team at any time within this competition, meaning that if there are multiple teams listed, either all but the last entry MUST have an \\"until\\" value, or there must be no \\"from\\" or \\"until\\" values in any entry","type":"array","items":{"description":"A Player\'s team registration entry, linking them to the specified team, potentially for the time period covered by \\"from\\" to \\"until\\"","type":"object","additionalProperties":false,"properties":{"id":{"description":"The team ID that the player is/was registered with","type":"string","minLength":1,"maxLength":100,"pattern":"^((?![\\":{}?=])[\\\\x20-\\\\x7F])+$"},"from":{"description":"The date from which the player is/was registered with this team.  When this is not present, there should not be any \\"from\\" or \\"until\\" values in any entry in this player\'s \\"teams\\" array","type":"string","format":"date"},"until":{"description":"The date up to which the player was registered with this team.  When a \\"from\\" date is specified and this is not, it should be taken that a player is still registered with this team","type":"string","format":"date"},"notes":{"description":"Free form string to add notes about this player\'s team entry.  This can be used for arbitrary content that various implementations can use","type":"string","minLength":1}},"required":["id"]}},"notes":{"description":"Free form string to add notes about the player.  This can be used for arbitrary content that various implementations can use","type":"string","minLength":1}},"required":["id","name"]}},"stages":{"description":"The stages of the competition.  Stages are phases of a competition that happen in order.  There may be only one stage (e.g. for a flat league) or multiple in sequence (e.g. for a tournament with pools, then crossovers, then finals)","type":"array","items":{"description":"A single competition stage","type":"object","additionalProperties":false,"properties":{"id":{"description":"A unique ID for this stage, e.g. \'LG\'.  It must contain only ASCII printable characters excluding \\" : { } ? =","type":"string","minLength":1,"maxLength":100,"pattern":"^((?![\\":{}?=])[\\\\x20-\\\\x7F])+$"},"name":{"description":"Descriptive title for the stage, e.g. \'Pools\'","type":"string","minLength":1,"maxLength":1000},"notes":{"description":"Free form string to add notes about this stage.  This can be used for arbitrary content that various implementations can use","type":"string","minLength":1},"description":{"description":"An array of string values as a verbose description of the nature of the stage, e.g. \'The first stage of the competition will consist of separate pools, where....\'","type":"array","items":{"description":"A part of the description of this stage","type":"string","minLength":1}},"groups":{"description":"The groups within a stage of the competition.  There may be only one group (e.g. for a flat league) or multiple in parallel (e.g. pool 1, pool 2)","type":"array","items":{"description":"A group within this stage of the competition","type":"object","additionalProperties":false,"properties":{"id":{"description":"A unique ID for this group, e.g. \'P1\'.  It must contain only ASCII printable characters excluding \\" : { } ? =","type":"string","minLength":1,"maxLength":100,"pattern":"^((?![\\":{}?=])[\\\\x20-\\\\x7F])+$"},"name":{"description":"Descriptive title for the group, e.g. \'Pool 1\'","type":"string","minLength":1,"maxLength":1000},"notes":{"description":"Free form string to add notes about this group.  This can be used for arbitrary content that various implementations can use","type":"string","minLength":1},"description":{"description":"An array of string values as a verbose description of the nature of the group, e.g. \'For the pool stage, teams will play each other once, with the top 2 teams going through to....\'","type":"array","items":{"description":"A part of the description of this stage","type":"string","minLength":1}},"type":{"description":"The type of competition applying to this group, which may dictate how the results are processed.  If this has the value \'league\' then the property \'league\' must be defined","type":"string","enum":["league","crossover","knockout"]},"knockout":{"description":"Configuration for the knockout group","type":"object","additionalProperties":false,"properties":{"standing":{"description":"Configuration for the knockout group","type":"array","items":{"description":"An ordered mapping from a position to a team ID","type":"object","additionalProperties":false,"properties":{"position":{"description":"The text description of the position, e.g. \\"1st\\", \\"2nd\\".  Having this field allows multiple teams to have the same \\"position\\", for example if there are no play-off games then two entries can have the value \\"3rd\\"","type":"string","minLength":1},"id":{"description":"The identifier for the team.  This must be a team reference (see the documentation), for example for the team in \\"1st\\", this would refer to the winner of the final in this stage->group","type":"string","minLength":1}},"required":["position","id"]},"minItems":1}},"required":["standing"]},"league":{"description":"Configuration for the league","type":"object","additionalProperties":false,"properties":{"ordering":{"description":"An array of parameters that define how the league positions are worked out, where the array position determines the precedence of that parameter, e.g. [ \\"PTS\\", \\"SD\\" ] means that league position is determined by league points, with ties decided by set difference.  Valid parameters are \'PTS\'=league points, \'WINS\'=wins, \'LOSSES\'=losses, \'H2H\'=head to head, PF\'=points for, \'PA\'=points against, \'PD\'=points difference, \'SF\'=sets for, \'SA\'=sets against, \'SD\'=set difference, \'BP\'=bonus points, \'PP\'=penalty points.  When comparing teams, a higher value for a parameter results in a higher league position except when comparing \'LOSSES\', \'PA\', \'SA\', and \'PP\' (where a lower value results in a higher league position).  Note that \'H2H\' only considers wins and losses between two teams; this means that, depending on whether draws are allowed or whether teams play each other multiple times, the head to head comparison may not be able to distinguish between two teams","type":"array","items":{"description":"A parameter that defines the league position","type":"string","enum":["PTS","WINS","LOSSES","H2H","PF","PA","PD","SF","SA","SD","BP","PP"]},"minItems":1},"points":{"description":"Properties defining how to calculate the league points based on match results","type":"object","additionalProperties":false,"properties":{"played":{"description":"Number of league points for playing the match.  Note that a forfeit counts as a \\"played\\" match, so if this has a non-zero value and the desire is for a forfeit to yield zero points then the \\"forfeit\\" value should be set to the same as this value","type":"integer","default":0},"perSet":{"description":"Number of league points for each set won","type":"integer","default":0},"win":{"description":"When the matches are played in sets this is the number of league points for winning by 2 sets or more.  When the matches use continuous scoring this is the number of points for winning the match","type":"integer","default":3},"winByOne":{"description":"When the matches are played in sets this is the number of league points for winning by 1 set (and the value of the \\"win\\" configuration parameter is not applied).  When the matches use continuous scoring this is ignored","type":"integer","default":2},"lose":{"description":"When the matches are played in sets this is the number of league points for losing by 2 sets or more.  When the matches use continuous scoring this is the number of points for losing the match","type":"integer","default":0},"loseByOne":{"description":"When the matches are played in sets this is the number of league points for losing by 1 set (and the value of the \\"lose\\" configuration parameter is not applied).  When the matches use continuous scoring this is ignored","type":"integer","default":1},"forfeit":{"description":"Number of league penalty points for forfeiting a match.  This should be a positive number and will be subtracted from a team\'s league points for each forfeited match","type":"integer","default":0}}}},"required":["ordering","points"]},"matchType":{"description":"\'sets\' means that the match is played in sets and the winner is the team with the most sets.  \'continuous\' means that the match is played using continuous scoring and the winner is the team with the most points.  \'sets-continuous\' means that the match is played in sets but if the team have equal number of sets then the winner is determined by the total number of points.  If this has the value \'sets\' or \'sets-continuous\' then the property \'sets\' must be defined","type":"string","enum":["sets","continuous","sets-continuous"]},"sets":{"description":"Configuration defining the nature of a set","type":"object","additionalProperties":false,"properties":{"maxSets":{"description":"The maximum number of sets that could be played, often known as \'best of\', e.g. if this has the value \'5\' then the match is played as \'best of 5 sets\'","type":"integer","default":5,"minimum":1},"setsToWin":{"description":"The number of sets that must be won to win the match.  This is usually one more than half the \'maxSets\', but may be needed if draws are allowed, e.g. if a competition dictates that exactly 2 sets must be played (by setting \'maxSets\' to \'2\') and that draws are allowed, then \'setsToWin\' should still be set to \'2\' to indicate that 2 sets are needed to win the match","type":"integer","default":3,"minimum":1},"clearPoints":{"description":"The number of points lead that the winning team must have, e.g. if this has the value \'2\' then teams must \'win by 2 clear points\'.  Note that if \'maxPoints\' has a value then that takes precedence, i.e. if \'maxPoints\' is set to \'35\' then a team can win \'35-34\' irrespective of the value of \'clearPoints\'","type":"integer","default":2,"minimum":1},"minPoints":{"description":"The minimum number of points that either team must score for a set to count as valid.  Usually only used for time-limited matches","type":"integer","default":1,"minimum":1},"pointsToWin":{"description":"The minimum number of points required to win all but the last set","type":"integer","default":25,"minimum":1},"lastSetPointsToWin":{"description":"The minimum number of points required to win the last set","type":"integer","default":15,"minimum":1},"maxPoints":{"description":"The upper limit of points that can be scored in a set","type":"integer","default":1000,"minimum":1},"lastSetMaxPoints":{"description":"The upper limit of points that can be scored in the last set","type":"integer","default":1000,"minimum":1}}},"drawsAllowed":{"description":"Sets whether drawn matches are allowed","default":false,"type":"boolean"},"matches":{"$ref":"#/$defs/matches"}},"allOf":[{"if":{"properties":{"type":{"const":"league"}},"required":["type"]},"then":{"required":["league"]}},{"if":{"properties":{"type":{"const":"crossover"}},"required":["type"]},"then":{"anyOf":[{"properties":{"drawsAllowed":{"enum":[false]}}},{"not":{"required":["drawsAllowed"]}}]}},{"if":{"properties":{"type":{"const":"knockout"}},"required":["type"]},"then":{"anyOf":[{"properties":{"drawsAllowed":{"enum":[false]}}},{"not":{"required":["drawsAllowed"]}}]}},{"if":{"properties":{"matchType":{"const":"continuous"}},"required":["matchType"]},"then":{"properties":{"matches":{"type":"array","items":{"type":"object","properties":{"homeTeam":{"type":"object","properties":{"scores":{"type":"array","maxItems":1}}},"awayTeam":{"type":"object","properties":{"scores":{"type":"array","maxItems":1}}}}}}},"allOf":[{"not":{"required":["sets"]}}]}},{"if":{"properties":{"matchType":{"const":"continuous"}},"required":["matchType"]},"then":{"allOf":[{"not":{"required":["sets"]}}]}},{"if":{"properties":{"matchType":{"const":"continuous"},"matches":{"type":"array","items":{"type":"object","properties":{"type":{"const":"match"}}}}},"required":["matchType"]},"then":{"properties":{"matches":{"type":"array","items":{"type":"object","required":["complete"]}}}}}],"required":["id","type","matchType","matches"]}},"ifUnknown":{"description":"It can be useful to still present something to the user about the later stages of a competition, even if the teams playing in that stage is not yet known.  This defines what should be presented in any application handling this competition\'s data in such cases","type":"object","additionalProperties":false,"properties":{"description":{"description":"An array of string values to be presented in the case that the teams in this stage are not yet known, typically as an explanation of what this stage will contain (e.g. \'The crossover games will be between the top two teams in each pool\')","type":"array","items":{"description":"A part of the description of this stage","type":"string","minLength":1}},"matches":{"$ref":"#/$defs/matches"}},"required":["description"]}},"required":["id","groups"]}}},"required":["name","teams","stages"],"$defs":{"team":{"description":"A team playing in the match","type":"object","additionalProperties":false,"properties":{"id":{"description":"The identifier for the team.  This can either be a team ID or a team reference (see the documentation)","type":"string","minLength":1,"maxLength":1000},"scores":{"description":"The array of set scores.  If the matchType is \'continuous\' then only the first value in the array is used","type":"array","items":{"description":"The set score","type":"integer","minimum":0}},"mvp":{"description":"This team\'s most valuable player award.  This can either be a name or a reference to a player ID.  A reference takes the form {PLAYER_ID}","type":"string","minLength":1},"forfeit":{"description":"Did this team forfeit the match","type":"boolean","default":false},"bonusPoints":{"description":"Does this team get any bonus points in the league.  This is separate from any league points calculated from the match result, and is added to their league points","type":"integer","default":0,"minimum":0},"penaltyPoints":{"description":"Does this team receive any penalty points in the league.  This is separate from any league points calculated from the match result, and is subtracted from their league points","type":"integer","default":0,"minimum":0},"notes":{"description":"Free form string to add notes about the team relating to this match.  This can be used for arbitrary content that various implementations can use","type":"string","minLength":1},"players":{"description":"The list of players from this team that played in this match.  This can be either a player\'s name or a reference to a player ID","type":"array","items":{"description":"Either the name of the player or a reference to a player ID.  A reference takes the form {PLAYER_ID}.  Not all entries need to be references, meaning that the document can allow a mix of registered players with a player ID, and unregistered players indicated just by name","type":"string","minLength":1}}},"required":["id","scores"]},"matches":{"description":"An array of matches (or breaks in play) in this group.  Note that a team ID and each unique team references can ony appear in one group, i.e. a team cannot play in multiple groups in a stage; if they did then those two groups would technically be the same group","type":"array","items":{"oneOf":[{"description":"A match between two teams","type":"object","additionalProperties":false,"properties":{"id":{"description":"An identifier for this match, i.e. a match number.  It must contain only ASCII printable characters excluding \\" : { } ? =","type":"string","minLength":1,"maxLength":100,"pattern":"^((?![\\":{}?=])[\\\\x20-\\\\x7F])+$"},"court":{"description":"The court that a match takes place on","type":"string","minLength":1,"maxLength":1000},"venue":{"description":"The venue that a match takes place at","type":"string","minLength":1,"maxLength":10000},"type":{"description":"The type of match, i.e. \'match\'","type":"string","enum":["match"]},"date":{"description":"The date of the match in the format YYYY-MM-DD","type":"string","format":"date"},"warmup":{"description":"The start time for the warmup in the format HH:mm using a 24 hour clock","type":"string","pattern":"^([0-1][0-9]|2[0-3]):[0-5][0-9]$"},"start":{"description":"The start time for the match in the format HH:mm using a 24 hour clock","type":"string","pattern":"^([0-1][0-9]|2[0-3]):[0-5][0-9]$"},"duration":{"description":"The maximum duration of the match in the format HH:mm","type":"string","pattern":"^[0-9]+:[0-5][0-9]$"},"complete":{"description":"Whether the match is complete.  This must be set when a match has a \\"duration\\" or when the matchType is \\"continuous\\".  What about a \\"continuous\\" match with no \\"duration\\" and a target score?  This can be represented by a \\"sets\\" match with \\"maxSets\\" = 1","type":"boolean"},"homeTeam":{"$ref":"#/$defs/team","description":"The \'home\' team for the match"},"awayTeam":{"$ref":"#/$defs/team","description":"The \'away\' team for the match"},"officials":{"oneOf":[{"description":"The officials for this match","type":"object","additionalProperties":false,"properties":{"team":{"description":"The team assigned to referee the match.  This can either be a team ID or a team reference","type":"string","minLength":1,"maxLength":1000}},"required":["team"]},{"description":"The officials for this match","type":"object","additionalProperties":false,"properties":{"first":{"description":"The first referee","type":"string","minLength":1},"second":{"description":"The second referee","type":"string","minLength":1},"challenge":{"description":"The challenge referee, responsible for resolving challenges from the teams","type":"string","minLength":1},"assistantChallenge":{"description":"The assistant challenge referee, who assists the challenge referee","type":"string","minLength":1},"reserve":{"description":"The reserve referee","type":"string","minLength":1},"scorer":{"description":"The scorer","type":"string","minLength":1},"assistantScorer":{"description":"The assistant scorer","type":"string","minLength":1},"linespersons":{"description":"The list of linespersons","type":"array","maxItems":4,"items":{"description":"A linesperson","type":"string","minLength":1}},"ballCrew":{"description":"The list of people in charge of managing the game balls","type":"array","maxItems":100,"items":{"description":"A ball person","type":"string","minLength":1}}},"required":["first"]}]},"mvp":{"description":"A most valuable player award for the match. This can either be a name or a reference to a player ID.  A reference takes the form {PLAYER_ID}","type":"string","minLength":1,"maxLength":203},"manager":{"oneOf":[{"description":"The court manager in charge of this match","type":"string","minLength":1,"maxLength":1000},{"description":"The court managers for this match","type":"object","additionalProperties":false,"properties":{"team":{"description":"The team assigned to manage the match.  This can either be a team ID or a team reference","type":"string","minLength":1,"maxLength":1000}},"required":["team"]}]},"friendly":{"description":"Whether the match is a friendly.  These matches do not contribute toward a league position.  If a team only participates in friendly matches then they are not included in the league table at all","type":"boolean","default":false},"notes":{"description":"Free form string to add notes about a match","type":"string","minLength":1}},"dependencies":{"duration":["complete"]},"required":["id","type","homeTeam","awayTeam"]},{"description":"A break in play, possibly while other matches are going on in other competitions running in parallel","type":"object","additionalProperties":false,"properties":{"type":{"description":"The type of match, i.e. \'break\'","type":"string","enum":["break"]},"start":{"description":"The start time for the break in the format HH:mm using a 24 hour clock","type":"string","pattern":"^([0-1][0-9]|2[0-3]):[0-5][0-9]$"},"date":{"description":"The date of the break in the format YYYY-MM-DD","type":"string","format":"date"},"duration":{"description":"The duration of the break","type":"string","pattern":"^[0-9]+:[0-5][0-9]$"},"name":{"description":"The name for the break, e.g. \'Lunch break\'","default":"Break","type":"string","minLength":1,"maxLength":1000}},"required":["type"]}]}}}}');
 
 class TeamContactRole {
   static TREASURER = 'treasurer'
@@ -794,7 +798,7 @@ class TeamContact extends Contact {
    * @param {Array<string>} roles The roles of this contact within the team
    */
   constructor (team, id, roles) {
-    if (!(team instanceof CompetitionTeam)) {
+    if (!(team instanceof CompetitionTeam$1)) {
       throw new Error(`team contacts can only be attached to competition teams, ${team.constructor.name} given`)
     }
 
@@ -814,6 +818,8 @@ class TeamContact extends Contact {
     return this.#team
   }
 }
+
+var TeamContact$1 = TeamContact;
 
 class CompetitionTeam {
   static UNKNOWN_TEAM_ID = 'UNKNOWN'
@@ -907,7 +913,7 @@ class CompetitionTeam {
   loadFromData (teamData) {
     if (Object.hasOwn(teamData, 'contacts')) {
       teamData.contacts.forEach(contactData => {
-        this.addContact((new TeamContact(this, contactData.id, contactData.roles)).loadFromData(contactData));
+        this.addContact((new TeamContact$1(this, contactData.id, contactData.roles)).loadFromData(contactData));
       });
     }
 
@@ -1079,7 +1085,7 @@ class CompetitionTeam {
    * @throws {Error} If a contact with a duplicate ID within the team is added
    */
   addContact (contact) {
-    if (!(contact instanceof TeamContact)) {
+    if (!(contact instanceof TeamContact$1)) {
       throw new Error(`teams can only have team contacts, ${contact.constructor.name} given`)
     }
     if (this.hasContact(contact.getID())) {
@@ -1182,6 +1188,8 @@ class CompetitionTeam {
   }
 }
 
+var CompetitionTeam$1 = CompetitionTeam;
+
 class CompetitionContactRole {
   static DIRECTOR = 'director'
   static FIXTURES = 'fixtures'
@@ -1236,7 +1244,7 @@ class CompetitionContact extends Contact {
    * @param {Array<string>} roles The roles of this contact within the competition
    */
   constructor (competition, id, roles) {
-    if (!(competition instanceof Competition)) {
+    if (!(competition instanceof Competition_default)) {
       throw new Error(`competition contacts can only be attached to competitions, ${competition.constructor.name} given`)
     }
 
@@ -1256,6 +1264,8 @@ class CompetitionContact extends Contact {
     return this.#competition
   }
 }
+
+var CompetitionContact$1 = CompetitionContact;
 
 /**
  * Represents a team that the player is/has been registered to
@@ -1744,6 +1754,8 @@ class Player {
   }
 }
 
+var Player$1 = Player;
+
 /**
  * A break in play, possibly while other matches are going on in other competitions running in parallel
  * @implements {JsonSerializable}
@@ -1939,6 +1951,8 @@ class GroupBreak {
   }
 }
 
+var GroupBreak$1 = GroupBreak;
+
 /**
  * Represents a manager for a match in a competition.
  */
@@ -2077,6 +2091,8 @@ class MatchManager {
   }
 }
 
+var MatchManager$1 = MatchManager;
+
 /**
  * Represents a team that plays in a match.
  */
@@ -2169,7 +2185,7 @@ class MatchTeam {
       if (mvpMatch !== null) {
         team.setMVP(match.getGroup().getStage().getCompetition().getPlayer(mvpMatch[1]));
       } else {
-        team.setMVP(new Player(match.getGroup().getStage().getCompetition(), Player.UNREGISTERED_PLAYER_ID, teamData.mvp));
+        team.setMVP(new Player$1(match.getGroup().getStage().getCompetition(), Player$1.UNREGISTERED_PLAYER_ID, teamData.mvp));
       }
     }
     if (Object.hasOwn(teamData, 'forfeit')) {
@@ -2191,7 +2207,7 @@ class MatchTeam {
         if (playerRefMatch !== null) {
           players.push(match.getGroup().getStage().getCompetition().getPlayer(playerRefMatch[1]));
         } else {
-          players.push(new Player(match.getGroup().getStage().getCompetition(), Player.UNREGISTERED_PLAYER_ID, playerData));
+          players.push(new Player$1(match.getGroup().getStage().getCompetition(), Player$1.UNREGISTERED_PLAYER_ID, playerData));
         }
       });
       team.setPlayers(players);
@@ -2211,7 +2227,7 @@ class MatchTeam {
     };
 
     if (this.#mvp !== null) {
-      if (this.#mvp.getID() === Player.UNREGISTERED_PLAYER_ID) {
+      if (this.#mvp.getID() === Player$1.UNREGISTERED_PLAYER_ID) {
         matchTeam.mvp = this.#mvp.getName();
       } else {
         matchTeam.mvp = `{${this.#mvp.getID()}}`;
@@ -2225,7 +2241,7 @@ class MatchTeam {
     if (this.#players.length > 0) {
       const players = [];
       this.#players.forEach(player => {
-        if (player.getID() === Player.UNREGISTERED_PLAYER_ID) {
+        if (player.getID() === Player$1.UNREGISTERED_PLAYER_ID) {
           players.push(player.getName());
         } else {
           players.push(`{${player.getID()}}`);
@@ -2376,6 +2392,8 @@ class MatchTeam {
     return this.#players
   }
 }
+
+var MatchTeam$1 = MatchTeam;
 
 /**
  * A match between two teams
@@ -2543,22 +2561,22 @@ class IfUnknownMatch {
       this.setComplete(matchData.complete);
     }
 
-    this.setHomeTeam(MatchTeam.loadFromData(this, matchData.homeTeam));
-    this.setAwayTeam(MatchTeam.loadFromData(this, matchData.awayTeam));
+    this.setHomeTeam(MatchTeam$1.loadFromData(this, matchData.homeTeam));
+    this.setAwayTeam(MatchTeam$1.loadFromData(this, matchData.awayTeam));
 
     if (Object.hasOwn(matchData, 'officials')) {
-      this.setOfficials(MatchOfficials.loadFromData(this, matchData.officials));
+      this.setOfficials(MatchOfficials$1.loadFromData(this, matchData.officials));
     }
     if (Object.hasOwn(matchData, 'mvp')) {
       const mvpMatch = matchData.mvp.match(/^{(.*)}$/);
       if (mvpMatch !== null) {
         this.setMVP(this.getGroup().getStage().getCompetition().getPlayer(mvpMatch[1]));
       } else {
-        this.setMVP(new Player(this.getGroup().getStage().getCompetition(), Player.UNREGISTERED_PLAYER_ID, matchData.mvp));
+        this.setMVP(new Player$1(this.getGroup().getStage().getCompetition(), Player$1.UNREGISTERED_PLAYER_ID, matchData.mvp));
       }
     }
     if (Object.hasOwn(matchData, 'manager')) {
-      this.setManager(MatchManager.loadFromData(this, matchData.manager));
+      this.setManager(MatchManager$1.loadFromData(this, matchData.manager));
     }
     if (Object.hasOwn(matchData, 'notes')) {
       this.setNotes(matchData.notes);
@@ -2606,7 +2624,7 @@ class IfUnknownMatch {
       match.officials = this.#officials.serialize();
     }
     if (this.#mvp !== null) {
-      if (this.#mvp.getID() === Player.UNREGISTERED_PLAYER_ID) {
+      if (this.#mvp.getID() === Player$1.UNREGISTERED_PLAYER_ID) {
         match.mvp = this.#mvp.getName();
       } else {
         match.mvp = `{${this.#mvp.getID()}}`;
@@ -2918,7 +2936,7 @@ class IfUnknownMatch {
    * @returns {string} The ID of the winning team
    */
   getWinnerTeamID () {
-    return CompetitionTeam.UNKNOWN_TEAM_ID
+    return CompetitionTeam$1.UNKNOWN_TEAM_ID
   }
 
   /**
@@ -2927,7 +2945,7 @@ class IfUnknownMatch {
    * @returns {string} The ID of the losing team
    */
   getLoserTeamID () {
-    return CompetitionTeam.UNKNOWN_TEAM_ID
+    return CompetitionTeam$1.UNKNOWN_TEAM_ID
   }
 
   /**
@@ -3011,6 +3029,8 @@ class IfUnknownMatch {
     return this
   }
 }
+
+var IfUnknownMatch$1 = IfUnknownMatch;
 
 /**
  * Represents the officials for a match in a competition.
@@ -3133,9 +3153,9 @@ class MatchOfficials {
   static loadFromData (match, officialsData) {
     let officials;
     if (typeof officialsData === 'object' && officialsData.team !== undefined) {
-      officials = new MatchOfficials(match, officialsData.team, null, match instanceof IfUnknownMatch);
+      officials = new MatchOfficials(match, officialsData.team, null, match instanceof IfUnknownMatch$1);
     } else {
-      officials = new MatchOfficials(match, null, officialsData.first, match instanceof IfUnknownMatch);
+      officials = new MatchOfficials(match, null, officialsData.first, match instanceof IfUnknownMatch$1);
       if (Object.hasOwn(officialsData, 'second')) {
         officials.setSecondRef(officialsData.second);
       }
@@ -3498,10 +3518,14 @@ class MatchOfficials {
   }
 }
 
+var MatchOfficials$1 = MatchOfficials;
+
 class MatchType {
   static CONTINUOUS = 'continuous'
   static SETS = 'sets'
 }
+
+var MatchType$1 = MatchType;
 
 /**
  * A match between two teams
@@ -3627,19 +3651,19 @@ class GroupMatch {
     if (matchData.complete !== undefined) {
       this.setComplete(matchData.complete);
     } else {
-      if (this.#group.getMatchType() === MatchType.CONTINUOUS) {
+      if (this.#group.getMatchType() === MatchType$1.CONTINUOUS) {
         throw new Error(`Group {${this.#group.getStage().getID()}:${this.#group.getID()}}, match ID {${matchData.id}}, missing field "complete"`)
       }
     }
 
-    this.setHomeTeam(MatchTeam.loadFromData(this, matchData.homeTeam));
-    this.setAwayTeam(MatchTeam.loadFromData(this, matchData.awayTeam));
+    this.setHomeTeam(MatchTeam$1.loadFromData(this, matchData.homeTeam));
+    this.setAwayTeam(MatchTeam$1.loadFromData(this, matchData.awayTeam));
 
     this.#homeTeamScores = matchData.homeTeam.scores;
     this.#awayTeamScores = matchData.awayTeam.scores;
 
     if (Object.hasOwn(matchData, 'officials')) {
-      const officials = MatchOfficials.loadFromData(this, matchData.officials);
+      const officials = MatchOfficials$1.loadFromData(this, matchData.officials);
       if (officials.isTeam() && (officials.getTeamID() === this.getHomeTeam().getID() || officials.getTeamID() === this.getAwayTeam().getID())) {
         throw new Error(`Refereeing team (in match {${this.#group.getStage().getID()}:${this.#group.getID()}:${this.getID()}}) cannot be the same as one of the playing teams`)
       }
@@ -3650,11 +3674,11 @@ class GroupMatch {
       if (mvpMatch !== null) {
         this.setMVP(this.getGroup().getStage().getCompetition().getPlayer(mvpMatch[1]));
       } else {
-        this.setMVP(new Player(this.getGroup().getStage().getCompetition(), Player.UNREGISTERED_PLAYER_ID, matchData.mvp));
+        this.setMVP(new Player$1(this.getGroup().getStage().getCompetition(), Player$1.UNREGISTERED_PLAYER_ID, matchData.mvp));
       }
     }
     if (Object.hasOwn(matchData, 'manager')) {
-      this.setManager(MatchManager.loadFromData(this, matchData.manager));
+      this.setManager(MatchManager$1.loadFromData(this, matchData.manager));
     }
     if (Object.hasOwn(matchData, 'notes')) {
       this.setNotes(matchData.notes);
@@ -3710,7 +3734,7 @@ class GroupMatch {
       match.officials = this.#officials.serialize();
     }
     if (this.#mvp !== null) {
-      if (this.#mvp.getID() === Player.UNREGISTERED_PLAYER_ID) {
+      if (this.#mvp.getID() === Player$1.UNREGISTERED_PLAYER_ID) {
         match.mvp = this.#mvp.getName();
       } else {
         match.mvp = `{${this.#mvp.getID()}}`;
@@ -4013,7 +4037,7 @@ class GroupMatch {
    * @throws {Error} If the match type is continuous
    */
   getHomeTeamSets () {
-    if (this.#group.getMatchType() === MatchType.CONTINUOUS) {
+    if (this.#group.getMatchType() === MatchType$1.CONTINUOUS) {
       throw new Error('Match has no sets because the match type is continuous')
     }
     return this.#homeTeamSets
@@ -4055,7 +4079,7 @@ class GroupMatch {
    * @throws {Error} If the match type is continuous
    */
   getAwayTeamSets () {
-    if (this.#group.getMatchType() === MatchType.CONTINUOUS) {
+    if (this.#group.getMatchType() === MatchType$1.CONTINUOUS) {
       throw new Error('Match has no sets because the match type is continuous')
     }
     return this.#awayTeamSets
@@ -4207,7 +4231,7 @@ class GroupMatch {
    * @throws {Error} If the scores are invalid
    */
   setScores (homeTeamScores, awayTeamScores, complete = null) {
-    if (this.#group.getMatchType() === MatchType.CONTINUOUS) {
+    if (this.#group.getMatchType() === MatchType$1.CONTINUOUS) {
       if (complete === null) {
         throw new Error('Invalid score: match type is continuous, but the match completeness is not set')
       }
@@ -4240,7 +4264,7 @@ class GroupMatch {
       throw new Error(`Invalid match information for match ${this.#id}: team scores have different length`)
     }
 
-    if (this.#group.getMatchType() === MatchType.CONTINUOUS) {
+    if (this.#group.getMatchType() === MatchType$1.CONTINUOUS) {
       this.#calculateContinuousResult();
     } else {
       if (this.#homeTeam.getScores().length > this.#group.getSetConfig().getMaxSets()) {
@@ -4297,7 +4321,7 @@ class GroupMatch {
     if (scoreLength > 1) {
       throw new Error('Invalid results: match type is continuous, but score length is greater than one')
     }
-    if (groupConfig instanceof Group) {
+    if (groupConfig instanceof Group$1) {
       if (!groupConfig.getDrawsAllowed() && homeTeamScores[0] === awayTeamScores[0] && homeTeamScores[0] !== 0) {
         throw new Error('Invalid score: draws not allowed in this group')
       }
@@ -4487,11 +4511,15 @@ class GroupMatch {
   }
 }
 
+var GroupMatch$1 = GroupMatch;
+
 class GroupType {
   static LEAGUE = 'league'
   static CROSSOVER = 'crossover'
   static KNOCKOUT = 'knockout'
 }
+
+var GroupType$1 = GroupType;
 
 /**
  * Represents a knockout configuration for a competition.
@@ -4573,6 +4601,8 @@ class KnockoutConfig {
   }
 }
 
+var KnockoutConfig$1 = KnockoutConfig;
+
 /**
  * Configuration for league points in a competition.
 */
@@ -4642,9 +4672,9 @@ class LeagueConfigPoints {
     this.#played = 0;
     this.#perSet = 0;
     this.#win = 3;
-    this.#winByOne = 0;
+    this.#winByOne = 2;
     this.#lose = 0;
-    this.#loseByOne = 0;
+    this.#loseByOne = 1;
     this.#forfeit = 0;
     this.#leagueConfig = leagueConfig;
   }
@@ -4959,6 +4989,8 @@ class LeagueConfig {
   }
 }
 
+var LeagueConfig$1 = LeagueConfig;
+
 /**
  * Configuration defining the nature of a set.
  */
@@ -5254,6 +5286,8 @@ class SetConfig {
     return this.#lastSetMaxPoints
   }
 }
+
+var SetConfig$1 = SetConfig;
 
 /**
  * A group within a stage of the competition
@@ -5566,28 +5600,28 @@ class Group {
     }
 
     if (Object.hasOwn(groupData, 'sets')) {
-      const setConfig = new SetConfig(this);
+      const setConfig = new SetConfig$1(this);
       this.setSetConfig(setConfig);
       setConfig.loadFromData(groupData.sets);
     }
 
     if (Object.hasOwn(groupData, 'knockout')) {
-      const knockoutConfig = new KnockoutConfig(this);
+      const knockoutConfig = new KnockoutConfig$1(this);
       this.setKnockoutConfig(knockoutConfig);
       knockoutConfig.loadFromData(groupData.knockout);
     }
 
     if (Object.hasOwn(groupData, 'league')) {
-      const leagueConfig = new LeagueConfig(this);
+      const leagueConfig = new LeagueConfig$1(this);
       this.setLeagueConfig(leagueConfig);
       leagueConfig.loadFromData(groupData.league);
     }
 
     for (const matchData of groupData.matches) {
       if (matchData.type === 'match') {
-        this.addMatch((new GroupMatch(this, matchData.id)).loadFromData(matchData));
+        this.addMatch((new GroupMatch$1(this, matchData.id)).loadFromData(matchData));
       } else if (matchData.type === 'break') {
-        this.addBreak((new GroupBreak(this)).loadFromData(matchData));
+        this.addBreak((new GroupBreak$1(this)).loadFromData(matchData));
       }
     }
 
@@ -5618,19 +5652,19 @@ class Group {
 
     group.type = this._type;
 
-    if (this._type === GroupType.LEAGUE && this._leagueConfig !== null) {
+    if (this._type === GroupType$1.LEAGUE && this._leagueConfig !== null) {
       group.league = this._leagueConfig.serialize();
-    } else if (this._type === GroupType.KNOCKOUT && this._knockoutConfig !== null) {
+    } else if (this._type === GroupType$1.KNOCKOUT && this._knockoutConfig !== null) {
       group.knockout = this._knockoutConfig.serialize();
     }
 
     group.matchType = this._matchType;
 
-    if (this._matchType === MatchType.SETS && this._sets !== null) {
+    if (this._matchType === MatchType$1.SETS && this._sets !== null) {
       group.sets = this._sets.serialize();
     }
 
-    if (this._type === GroupType.LEAGUE) {
+    if (this._type === GroupType$1.LEAGUE) {
       group.drawsAllowed = this._drawsAllowed;
     }
 
@@ -5907,8 +5941,8 @@ class Group {
    */
   getMatches (id = null, flags = 0) {
     if (id === null ||
-            flags & Competition.VBC_MATCH_ALL_IN_GROUP ||
-            id === CompetitionTeam.UNKNOWN_TEAM_ID ||
+            flags & Competition_default.VBC_MATCH_ALL_IN_GROUP ||
+            id === CompetitionTeam$1.UNKNOWN_TEAM_ID ||
             id.charAt(0) === '{') {
       return this._matches
     }
@@ -5916,12 +5950,12 @@ class Group {
     const matches = [];
 
     for (const match of this._matches) {
-      if (match instanceof GroupBreak) {
+      if (match instanceof GroupBreak$1) {
         continue
-      } else if (flags & Competition.VBC_MATCH_PLAYING &&
+      } else if (flags & Competition_default.VBC_MATCH_PLAYING &&
                 (this._competition.getTeam(match.getHomeTeam().getID()).getID() === id || this._competition.getTeam(match.getAwayTeam().getID()).getID() === id)) {
         matches.push(match);
-      } else if (flags & Competition.VBC_MATCH_OFFICIATING &&
+      } else if (flags & Competition_default.VBC_MATCH_OFFICIATING &&
                 match.getOfficials() !== null &&
                 match.getOfficials().isTeam() &&
                 this._competition.getTeam(match.getOfficials().getTeamID()).getID() === id) {
@@ -5945,21 +5979,21 @@ class Group {
    *                       </ul>
    * @returns {Array<string>}
    */
-  getTeamIDs (flags = Competition.VBC_TEAMS_FIXED_ID) {
+  getTeamIDs (flags = Competition_default.VBC_TEAMS_FIXED_ID) {
     let teamIDs = [];
 
-    if (flags & Competition.VBC_TEAMS_ALL) {
+    if (flags & Competition_default.VBC_TEAMS_ALL) {
       teamIDs = Object.keys(this.#teamIDs);
-    } else if (flags & Competition.VBC_TEAMS_PLAYING) {
+    } else if (flags & Competition_default.VBC_TEAMS_PLAYING) {
       teamIDs = Object.keys(this.#playingTeamIDs);
-    } else if (flags & Competition.VBC_TEAMS_OFFICIATING) {
+    } else if (flags & Competition_default.VBC_TEAMS_OFFICIATING) {
       teamIDs = Object.keys(this.#officiatingTeamIDs);
-    } else if (flags & Competition.VBC_TEAMS_MAYBE) {
+    } else if (flags & Competition_default.VBC_TEAMS_MAYBE) {
       return this.#getMaybeTeamIDs()
-    } else if (flags & Competition.VBC_TEAMS_KNOWN) {
-      teamIDs = Object.keys(this.#teamIDs).filter(k => this._competition.getTeam(k).getID() !== CompetitionTeam.UNKNOWN_TEAM_ID);
+    } else if (flags & Competition_default.VBC_TEAMS_KNOWN) {
+      teamIDs = Object.keys(this.#teamIDs).filter(k => this._competition.getTeam(k).getID() !== CompetitionTeam$1.UNKNOWN_TEAM_ID);
       teamIDs.sort((a, b) => this._competition.getTeam(a).getName().localeCompare(this._competition.getTeam(b).getName()));
-    } else if (flags & Competition.VBC_TEAMS_FIXED_ID) {
+    } else if (flags & Competition_default.VBC_TEAMS_FIXED_ID) {
       teamIDs = Object.keys(this.#teamIDs).filter(k => k.charAt(0) !== '{');
       teamIDs.sort((a, b) => this._competition.getTeam(a).getName().localeCompare(this._competition.getTeam(b).getName()));
     }
@@ -5989,7 +6023,7 @@ class Group {
       for (let i = 0; i < stgGrpLookupValues.length; i++) {
         const group = this._competition.getStage(stgGrpLookupValues[i].stage).getGroup(stgGrpLookupValues[i].group);
         if (!group.isComplete()) {
-          this.#maybeTeams = Array.from(new Set([...this.#maybeTeams, ...group.getTeamIDs(Competition.VBC_TEAMS_KNOWN), ...group.getTeamIDs(Competition.VBC_TEAMS_MAYBE)]));
+          this.#maybeTeams = Array.from(new Set([...this.#maybeTeams, ...group.getTeamIDs(Competition_default.VBC_TEAMS_KNOWN), ...group.getTeamIDs(Competition_default.VBC_TEAMS_MAYBE)]));
         }
       }
     }
@@ -6006,7 +6040,7 @@ class Group {
     if (this.#stgGrpLookup === null) {
       this.#stgGrpLookup = {};
       for (const match of this.getMatches()) {
-        if (match instanceof GroupMatch) {
+        if (match instanceof GroupMatch$1) {
           const homeTeamParts = match.getHomeTeam().getID().substring(1).split(':', 3);
           if (homeTeamParts.length > 2) {
             const key = `${homeTeamParts[0]}:${homeTeamParts[1]}`;
@@ -6111,7 +6145,7 @@ class Group {
       let matchesInThisPool = 0;
 
       for (const match of this.getMatches()) {
-        if (match instanceof GroupBreak) {
+        if (match instanceof GroupBreak$1) {
           continue
         }
 
@@ -6244,7 +6278,7 @@ class Group {
     if (!Object.hasOwn(this.#teamHasMatchesLookup, id)) {
       this.#teamHasMatchesLookup[id] = false;
       for (const match of this._matches) {
-        if (match instanceof GroupBreak) {
+        if (match instanceof GroupBreak$1) {
           continue
         }
         if (this._competition.getTeam(match.getHomeTeam().getID()).getID() === id) {
@@ -6270,7 +6304,7 @@ class Group {
     if (!Object.hasOwn(this.#teamHasOfficiatingLookup, id)) {
       this.#teamHasOfficiatingLookup[id] = false;
       for (const match of this._matches) {
-        if (match instanceof GroupBreak) {
+        if (match instanceof GroupBreak$1) {
           continue
         }
         if (match.getOfficials() !== null && match.getOfficials().isTeam() &&
@@ -6294,7 +6328,7 @@ class Group {
       return false
     }
 
-    if (this._competition.getTeam(id).getID() === CompetitionTeam.UNKNOWN_TEAM_ID) {
+    if (this._competition.getTeam(id).getID() === CompetitionTeam$1.UNKNOWN_TEAM_ID) {
       return false
     }
 
@@ -6318,25 +6352,25 @@ class Group {
    * @param {number} [flags=VBC_MATCH_PLAYING] Controls what gets returned
    * @returns {Array<string>} List of match dates
    */
-  getMatchDates (teamID = null, flags = Competition.VBC_MATCH_PLAYING) {
+  getMatchDates (teamID = null, flags = Competition_default.VBC_MATCH_PLAYING) {
     const matchDates = {};
-    if (teamID === null || teamID === CompetitionTeam.UNKNOWN_TEAM_ID || flags & Competition.VBC_MATCH_ALL) {
+    if (teamID === null || teamID === CompetitionTeam$1.UNKNOWN_TEAM_ID || flags & Competition_default.VBC_MATCH_ALL) {
       for (const match of this._matches) {
-        if (match instanceof GroupMatch) {
+        if (match instanceof GroupMatch$1) {
           matchDates[match.getDate()] = 1;
         }
       }
     } else {
       for (const match of this._matches) {
-        if (!(match instanceof GroupMatch)) {
+        if (!(match instanceof GroupMatch$1)) {
           continue
         }
 
-        if (flags & Competition.VBC_MATCH_PLAYING &&
+        if (flags & Competition_default.VBC_MATCH_PLAYING &&
                     (this._competition.getTeam(match.getHomeTeam().getID()).getID() === teamID ||
                      this._competition.getTeam(match.getAwayTeam().getID()).getID() === teamID)) {
           matchDates[match.getDate()] = 1;
-        } else if (flags & Competition.VBC_MATCH_OFFICIATING &&
+        } else if (flags & Competition_default.VBC_MATCH_OFFICIATING &&
                     match.getOfficials() !== null &&
                     match.getOfficials().isTeam() &&
                     this._competition.getTeam(match.getOfficials().getTeamID()).getID() === teamID) {
@@ -6356,9 +6390,9 @@ class Group {
    * @param {number} [flags=VBC_MATCH_ALL] Controls what gets returned
    * @returns {Array<MatchInterface>} List of matches on the specified date
    */
-  getMatchesOnDate (date, teamID = null, flags = Competition.VBC_MATCH_ALL) {
+  getMatchesOnDate (date, teamID = null, flags = Competition_default.VBC_MATCH_ALL) {
     const matches = [];
-    if (teamID === null || teamID === CompetitionTeam.UNKNOWN_TEAM_ID || flags & Competition.VBC_MATCH_ALL) {
+    if (teamID === null || teamID === CompetitionTeam$1.UNKNOWN_TEAM_ID || flags & Competition_default.VBC_MATCH_ALL) {
       for (const match of this._matches) {
         if (match.getDate() === date) {
           matches.push(match);
@@ -6367,13 +6401,13 @@ class Group {
     } else {
       for (const match of this._matches) {
         if (match.getDate() === date) {
-          if (!(match instanceof GroupMatch)) {
+          if (!(match instanceof GroupMatch$1)) {
             matches.push(match);
-          } else if (flags & Competition.VBC_MATCH_PLAYING &&
+          } else if (flags & Competition_default.VBC_MATCH_PLAYING &&
                               (this._competition.getTeam(match.getHomeTeam().getID()).getID() === teamID ||
                                this._competition.getTeam(match.getAwayTeam().getID()).getID() === teamID)) {
             matches.push(match);
-          } else if (flags & Competition.VBC_MATCH_OFFICIATING &&
+          } else if (flags & Competition_default.VBC_MATCH_OFFICIATING &&
                                match.getOfficials() !== null &&
                                match.getOfficials().isTeam() &&
                                this._competition.getTeam(match.getOfficials().getTeamID()).getID() === teamID) {
@@ -6386,10 +6420,12 @@ class Group {
   }
 }
 
+var Group$1 = Group;
+
 /**
  * A group within this stage of the competition.  There is no implied league table or team order, just match winners and losers
  */
-class Crossover extends Group {
+class Crossover extends Group$1 {
   /**
    * Contains the group data of a stage, creating any metadata needed
    *
@@ -6399,10 +6435,12 @@ class Crossover extends Group {
    */
   constructor (stage, id, matchType) {
     super(stage, id, matchType);
-    this._type = GroupType.CROSSOVER;
+    this._type = GroupType$1.CROSSOVER;
     this._drawsAllowed = false;
   }
 }
+
+var Crossover$1 = Crossover;
 
 /**
  * A break in play, possibly while other matches are going on in other competitions running in parallel
@@ -6752,7 +6790,7 @@ class IfUnknown {
   loadFromData (ifUnknownData) {
     ifUnknownData.matches.forEach(match => {
       if (match.type === 'match') {
-        const newMatch = new IfUnknownMatch(this, match.id);
+        const newMatch = new IfUnknownMatch$1(this, match.id);
         newMatch.loadFromData(match);
         this.addMatch(newMatch);
       } else if (match.type === 'break') {
@@ -6892,7 +6930,7 @@ class IfUnknown {
    * @returns {MatchType} The match type
    */
   getMatchType () {
-    return MatchType.CONTINUOUS
+    return MatchType$1.CONTINUOUS
   }
 
   /**
@@ -7010,10 +7048,12 @@ class IfUnknown {
   }
 }
 
+var IfUnknown$1 = IfUnknown;
+
 /**
  * A group within this stage of the competition.  A knockout expects to generate an order of teams based on team elimination
  */
-class Knockout extends Group {
+class Knockout extends Group$1 {
   /**
    * Contains the group data of a stage, creating any metadata needed
    *
@@ -7023,7 +7063,7 @@ class Knockout extends Group {
    */
   constructor (stage, id, matchType) {
     super(stage, id, matchType);
-    this._type = GroupType.KNOCKOUT;
+    this._type = GroupType$1.KNOCKOUT;
     this._drawsAllowed = false;
   }
 
@@ -7036,6 +7076,8 @@ class Knockout extends Group {
     return this._knockoutConfig
   }
 }
+
+var Knockout$1 = Knockout;
 
 /**
  * Represents a league table for a competition.
@@ -7097,7 +7139,7 @@ class LeagueTable {
   constructor (league) {
     this.#league = league;
     this.#hasDraws = league.getDrawsAllowed();
-    this.#hasSets = league.getMatchType() === MatchType.SETS;
+    this.#hasSets = league.getMatchType() === MatchType$1.SETS;
     this.#ordering = league.getLeagueConfig().getOrdering();
   }
 
@@ -7229,6 +7271,8 @@ class LeagueTable {
     return this.#league.getID()
   }
 }
+
+var LeagueTable$1 = LeagueTable;
 
 /**
  * Represents an entry in a league table for a competition.
@@ -7664,10 +7708,12 @@ class LeagueTableEntry {
   }
 }
 
+var LeagueTableEntry$1 = LeagueTableEntry;
+
 /**
  * A group within this stage of the competition. Leagues expect all teams to play each other at least once, and have a league table
  */
-class League extends Group {
+class League extends Group$1 {
   /**
    * The table for this group, if the group type is league
    * @type {LeagueTable}
@@ -7685,7 +7731,7 @@ class League extends Group {
    */
   constructor (stage, id, matchType, drawsAllowed) {
     super(stage, id, matchType);
-    this._type = GroupType.LEAGUE;
+    this._type = GroupType$1.LEAGUE;
     this._drawsAllowed = drawsAllowed;
   }
 
@@ -7700,12 +7746,12 @@ class League extends Group {
     }
     this._matchesProcessed = true;
 
-    this.#table = new LeagueTable(this);
+    this.#table = new LeagueTable$1(this);
 
     const teamResults = [];
 
     this._matches.forEach(match => {
-      if (match instanceof GroupBreak || match.isFriendly()) {
+      if (match instanceof GroupBreak$1 || match.isFriendly()) {
         return
       }
 
@@ -7713,11 +7759,11 @@ class League extends Group {
       const awayTeamID = match.getAwayTeam().getID();
 
       if (!teamResults[homeTeamID]) {
-        teamResults[homeTeamID] = new LeagueTableEntry(this, homeTeamID, this._competition.getTeam(homeTeamID).getName());
+        teamResults[homeTeamID] = new LeagueTableEntry$1(this, homeTeamID, this._competition.getTeam(homeTeamID).getName());
       }
 
       if (!teamResults[awayTeamID]) {
-        teamResults[awayTeamID] = new LeagueTableEntry(this, awayTeamID, this._competition.getTeam(awayTeamID).getName());
+        teamResults[awayTeamID] = new LeagueTableEntry$1(this, awayTeamID, this._competition.getTeam(awayTeamID).getName());
       }
 
       if (match.isComplete()) {
@@ -8072,6 +8118,8 @@ class League extends Group {
   }
 }
 
+var League$1 = League;
+
 /**
  * A single competition stage.
  */
@@ -8199,13 +8247,13 @@ class Stage {
       let group;
       switch (groupData.type) {
         case 'crossover':
-          group = new Crossover(this, groupData.id, groupData.matchType === 'continuous' ? MatchType.CONTINUOUS : MatchType.SETS);
+          group = new Crossover$1(this, groupData.id, groupData.matchType === 'continuous' ? MatchType$1.CONTINUOUS : MatchType$1.SETS);
           break
         case 'knockout':
-          group = new Knockout(this, groupData.id, groupData.matchType === 'continuous' ? MatchType.CONTINUOUS : MatchType.SETS);
+          group = new Knockout$1(this, groupData.id, groupData.matchType === 'continuous' ? MatchType$1.CONTINUOUS : MatchType$1.SETS);
           break
         case 'league':
-          group = new League(this, groupData.id, groupData.matchType === 'continuous' ? MatchType.CONTINUOUS : MatchType.SETS, groupData.drawsAllowed);
+          group = new League$1(this, groupData.id, groupData.matchType === 'continuous' ? MatchType$1.CONTINUOUS : MatchType$1.SETS, groupData.drawsAllowed);
           break
       }
       this.addGroup(group);
@@ -8213,7 +8261,7 @@ class Stage {
     });
 
     if (Object.hasOwn(stageData, 'ifUnknown')) {
-      this.setIfUnknown(new IfUnknown(this, stageData.ifUnknown.description)).loadFromData(stageData.ifUnknown);
+      this.setIfUnknown(new IfUnknown$1(this, stageData.ifUnknown.description)).loadFromData(stageData.ifUnknown);
     }
 
     return this
@@ -8385,9 +8433,9 @@ class Stage {
    */
   checkMatches () {
     for (let i = 0; i < this.#groups.length - 1; i++) {
-      const thisGroupsTeamIDs = this.#groups[i].getTeamIDs(Competition.VBC_TEAMS_PLAYING);
+      const thisGroupsTeamIDs = this.#groups[i].getTeamIDs(Competition_default.VBC_TEAMS_PLAYING);
       for (let j = i + 1; j < this.#groups.length; j++) {
-        const thatGroupsTeamIDs = this.#groups[j].getTeamIDs(Competition.VBC_TEAMS_PLAYING);
+        const thatGroupsTeamIDs = this.#groups[j].getTeamIDs(Competition_default.VBC_TEAMS_PLAYING);
         const intersectingIDs = thisGroupsTeamIDs.filter(id => thatGroupsTeamIDs.includes(id));
         if (intersectingIDs.length > 0) {
           throw new Error('Groups in the same stage cannot contain the same team. Groups {' +
@@ -8418,7 +8466,7 @@ class Stage {
       TODO how do we handle duplicate breaks?
     */
 
-    if (id === null || id === CompetitionTeam.UNKNOWN_TEAM_ID || id.startsWith('{')) {
+    if (id === null || id === CompetitionTeam$1.UNKNOWN_TEAM_ID || id.startsWith('{')) {
       return this.#getAllMatchesInStage()
     }
 
@@ -8437,7 +8485,7 @@ class Stage {
    *                   </ul>
    * @returns {Array<string>} All team IDs participating in this stage
    */
-  getTeamIDs (flags = Competition.VBC_TEAMS_FIXED_ID) {
+  getTeamIDs (flags = Competition_default.VBC_TEAMS_FIXED_ID) {
     let teamIDs = [];
 
     this.#groups.forEach(group => {
@@ -8582,8 +8630,8 @@ class Stage {
     this.#groups.forEach(group => {
       if (group.teamHasMatches(id)) {
         matches = matches.concat(group.getMatches(id, flags));
-      } else if (flags & Competition.VBC_MATCH_OFFICIATING && group.teamHasOfficiating(id)) {
-        matches = matches.concat(group.getMatches(id, Competition.VBC_MATCH_OFFICIATING));
+      } else if (flags & Competition_default.VBC_MATCH_OFFICIATING && group.teamHasOfficiating(id)) {
+        matches = matches.concat(group.getMatches(id, Competition_default.VBC_MATCH_OFFICIATING));
       }
     });
 
@@ -8800,7 +8848,7 @@ class Stage {
       this.#teamStgGrpLookup = {};
       this.#groups.forEach(group => {
         group.getMatches().forEach(match => {
-          if (match instanceof GroupMatch && this.#competition.getTeam(id).getID() !== CompetitionTeam.UNKNOWN_TEAM_ID) {
+          if (match instanceof GroupMatch$1 && this.#competition.getTeam(id).getID() !== CompetitionTeam$1.UNKNOWN_TEAM_ID) {
             const homeTeamParts = match.getHomeTeam().getID().substr(1).split(':', 3);
             if (homeTeamParts.length > 2) {
               const key = `${homeTeamParts[0]}:${homeTeamParts[1]}`;
@@ -8863,7 +8911,7 @@ class Stage {
    *                   </ul>
    * @returns array<string>
    */
-  getMatchDates (id = null, flags = Competition.VBC_MATCH_PLAYING) {
+  getMatchDates (id = null, flags = Competition_default.VBC_MATCH_PLAYING) {
     let matchDates = [];
     this.#groups.forEach(group => {
       const groupMatchDates = group.getMatchDates(id, flags);
@@ -8887,7 +8935,7 @@ class Stage {
    *                   </ul>
    * @returns array<MatchInterface>
    */
-  getMatchesOnDate (date, id = null, flags = Competition.VBC_MATCH_ALL) {
+  getMatchesOnDate (date, id = null, flags = Competition_default.VBC_MATCH_ALL) {
     let matches = [];
     this.#groups.forEach(group => {
       const groupMatches = group.getMatchesOnDate(date, id, flags);
@@ -8932,6 +8980,8 @@ class Stage {
   }
 }
 
+var Stage$1 = Stage;
+
 /**
  * The Ajv schema validator
  * @type {Ajv}
@@ -8950,7 +9000,7 @@ async function validateJSON (competitionData) {
   if (validator === null) {
     const ajv = new Ajv();
     addFormats(ajv);
-    validator = ajv.compile(n);
+    validator = ajv.compile(e);
   }
 
   if (!validator(competitionData)) {
@@ -8997,6 +9047,13 @@ class Competition {
    * @private
    */
   #notes
+
+  /**
+   * An array of string values as a verbose description of the nature of the competition
+   * @type {array|null}
+   * @private
+   */
+  #description
 
   /**
    *  A list of clubs that the teams are in
@@ -9099,6 +9156,7 @@ class Competition {
     this.#notes = null;
     this.#clubs = [];
     this.#contacts = [];
+    this.#description = null;
     this.#teams = [];
     this.#players = [];
     this.#stages = [];
@@ -9108,7 +9166,7 @@ class Competition {
     this.#clubLookup = {};
     this.#contactLookup = {};
 
-    this.#unknownTeam = new CompetitionTeam(this, CompetitionTeam.UNKNOWN_TEAM_ID, CompetitionTeam.UNKNOWN_TEAM_NAME);
+    this.#unknownTeam = new CompetitionTeam$1(this, CompetitionTeam$1.UNKNOWN_TEAM_ID, CompetitionTeam$1.UNKNOWN_TEAM_NAME);
   }
 
   /**
@@ -9149,9 +9207,13 @@ class Competition {
       });
     }
 
+    if (Array.isArray(competitionData.description)) {
+      competition.setDescription(competitionData.description);
+    }
+
     if (Array.isArray(competitionData.contacts)) {
       competitionData.contacts.forEach(contactData => {
-        competition.addContact((new CompetitionContact(competition, contactData.id, contactData.roles)).loadFromData(contactData));
+        competition.addContact((new CompetitionContact$1(competition, contactData.id, contactData.roles)).loadFromData(contactData));
       });
     }
 
@@ -9161,22 +9223,22 @@ class Competition {
 
     if (Array.isArray(competitionData.clubs)) {
       competitionData.clubs.forEach(clubData => {
-        competition.addClub(new Club(competition, clubData.id, clubData.name).loadFromData(clubData));
+        competition.addClub(new Club$1(competition, clubData.id, clubData.name).loadFromData(clubData));
       });
     }
 
     competitionData.teams.forEach(teamData => {
-      competition.addTeam(new CompetitionTeam(competition, teamData.id, teamData.name).loadFromData(teamData));
+      competition.addTeam(new CompetitionTeam$1(competition, teamData.id, teamData.name).loadFromData(teamData));
     });
 
     if (Array.isArray(competitionData.players)) {
       competitionData.players.forEach(playerData => {
-        competition.addPlayer(new Player(competition, playerData.id, playerData.name).loadFromData(playerData));
+        competition.addPlayer(new Player$1(competition, playerData.id, playerData.name).loadFromData(playerData));
       });
     }
 
     competitionData.stages.forEach(stageData => {
-      const stage = new Stage(competition, stageData.id);
+      const stage = new Stage$1(competition, stageData.id);
       competition.addStage(stage);
       stage.loadFromData(stageData);
     });
@@ -9202,6 +9264,10 @@ class Competition {
 
     if (this.#notes !== null) {
       competition.notes = this.#notes;
+    }
+
+    if (this.#description !== null) {
+      competition.description = this.#description;
     }
 
     if (this.#clubs.length > 0) {
@@ -9400,7 +9466,7 @@ class Competition {
    * @throws {Error} If a contact with a duplicate ID within the competition is added
    */
   addContact (contact) {
-    if (!(contact instanceof CompetitionContact)) {
+    if (!(contact instanceof CompetitionContact$1)) {
       throw new Error(`competitions can only have competition contacts, ${contact.constructor.name} given`)
     }
     if (this.hasContact(contact.getID())) {
@@ -9494,6 +9560,26 @@ class Competition {
       throw new Error('Invalid competition notes: must be at least 1 character long')
     }
     this.#notes = notes;
+    return this
+  }
+
+  /**
+   * Get the description for this competition
+   *
+   * @returns {Array<string>|null} the description for this competition
+   */
+  getDescription () {
+    return this.#description
+  }
+
+  /**
+   * Set the description for this competition
+   *
+   * @param {Array<string>|null} description The description for this competition
+   * @returns {Competition} The Competition instance
+   */
+  setDescription (description) {
+    this.#description = description;
     return this
   }
 
@@ -9637,7 +9723,7 @@ class Competition {
    * @throws {Error} If a player with a duplicate ID within the competition is added
    */
   addPlayer (player) {
-    if (player.getID() !== Player.UNREGISTERED_PLAYER_ID && this.hasPlayer(player.getID())) {
+    if (player.getID() !== Player$1.UNREGISTERED_PLAYER_ID && this.hasPlayer(player.getID())) {
       throw new Error('players with duplicate IDs within a competition not allowed')
     }
 
@@ -10130,36 +10216,38 @@ class Competition {
   }
 }
 
-exports.Club = Club;
-exports.ClubContact = ClubContact;
+var Competition_default = Competition;
+
+exports.Club = Club$1;
+exports.ClubContact = ClubContact$1;
 exports.ClubContactRole = ClubContactRole;
-exports.Competition = Competition;
-exports.CompetitionContact = CompetitionContact;
+exports.Competition = Competition_default;
+exports.CompetitionContact = CompetitionContact$1;
 exports.CompetitionContactRole = CompetitionContactRole;
-exports.CompetitionTeam = CompetitionTeam;
+exports.CompetitionTeam = CompetitionTeam$1;
 exports.Contact = Contact;
-exports.Crossover = Crossover;
-exports.Group = Group;
-exports.GroupBreak = GroupBreak;
-exports.GroupMatch = GroupMatch;
-exports.GroupType = GroupType;
-exports.IfUnknown = IfUnknown;
+exports.Crossover = Crossover$1;
+exports.Group = Group$1;
+exports.GroupBreak = GroupBreak$1;
+exports.GroupMatch = GroupMatch$1;
+exports.GroupType = GroupType$1;
+exports.IfUnknown = IfUnknown$1;
 exports.IfUnknownBreak = IfUnknownBreak;
-exports.IfUnknownMatch = IfUnknownMatch;
-exports.Knockout = Knockout;
-exports.KnockoutConfig = KnockoutConfig;
-exports.League = League;
-exports.LeagueConfig = LeagueConfig;
+exports.IfUnknownMatch = IfUnknownMatch$1;
+exports.Knockout = Knockout$1;
+exports.KnockoutConfig = KnockoutConfig$1;
+exports.League = League$1;
+exports.LeagueConfig = LeagueConfig$1;
 exports.LeagueConfigPoints = LeagueConfigPoints;
-exports.LeagueTable = LeagueTable;
-exports.LeagueTableEntry = LeagueTableEntry;
-exports.MatchManager = MatchManager;
-exports.MatchOfficials = MatchOfficials;
-exports.MatchTeam = MatchTeam;
-exports.MatchType = MatchType;
-exports.Player = Player;
+exports.LeagueTable = LeagueTable$1;
+exports.LeagueTableEntry = LeagueTableEntry$1;
+exports.MatchManager = MatchManager$1;
+exports.MatchOfficials = MatchOfficials$1;
+exports.MatchTeam = MatchTeam$1;
+exports.MatchType = MatchType$1;
+exports.Player = Player$1;
 exports.PlayerTeam = PlayerTeam;
-exports.SetConfig = SetConfig;
-exports.Stage = Stage;
-exports.TeamContact = TeamContact;
+exports.SetConfig = SetConfig$1;
+exports.Stage = Stage$1;
+exports.TeamContact = TeamContact$1;
 exports.TeamContactRole = TeamContactRole;
