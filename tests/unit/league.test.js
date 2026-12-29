@@ -539,7 +539,7 @@ describe('league', () => {
     tm1.setPD(3)
     tm1.setBP(0)
     tm1.setPP(0)
-    tm1.setPTS(4)
+    tm1.setPTS(5)
     tm1.getH2H().TM2 = 1
     tm1.getH2H().TM3 = -1
     const tm2 = new LeagueTableEntry(league, 'TM2', 'Team 2')
@@ -604,7 +604,7 @@ describe('league', () => {
     tm1.setPD(3)
     tm1.setBP(0)
     tm1.setPP(0)
-    tm1.setPTS(4)
+    tm1.setPTS(5)
     tm1.getH2H().TM2 = 1
     tm1.getH2H().TM3 = -1
     const tm2 = new LeagueTableEntry(league, 'TM2', 'Team 2')
@@ -734,7 +734,7 @@ describe('league', () => {
     tm1.setPD(3)
     tm1.setBP(0)
     tm1.setPP(0)
-    tm1.setPTS(4)
+    tm1.setPTS(5)
     tm1.getH2H().TM2 = 1
     tm1.getH2H().TM3 = -1
     const tm2 = new LeagueTableEntry(league, 'TM2', 'Team 2')

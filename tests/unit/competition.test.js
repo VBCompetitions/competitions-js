@@ -516,6 +516,14 @@ describe('competition', () => {
     assert.equal(competition.getNotes(), null)
   })
 
+  it('testCompetitionWithDescription', async () => {
+    const competitionJSON = await readFile(new URL(path.join('competitions', 'competition-with-description.json'), import.meta.url), { encoding: 'utf8' })
+    const competition = await Competition.loadFromCompetitionJSON(competitionJSON)
+    assert.equal(competition.getDescription()[0], 'This is a description')
+    competition.setDescription(['This is a new description'])
+    assert.equal(competition.getDescription()[0], 'This is a new description')
+  })
+
   it('testCompetitionConstructorBadName', () => {
     assert.throws(() => {
       new Competition('')

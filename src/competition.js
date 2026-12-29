@@ -75,6 +75,13 @@ class Competition {
   #notes
 
   /**
+   * An array of string values as a verbose description of the nature of the competition
+   * @type {array|null}
+   * @private
+   */
+  #description
+
+  /**
    *  A list of clubs that the teams are in
    * @type {array}
    * @private
@@ -175,6 +182,7 @@ class Competition {
     this.#notes = null
     this.#clubs = []
     this.#contacts = []
+    this.#description = null
     this.#teams = []
     this.#players = []
     this.#stages = []
@@ -223,6 +231,10 @@ class Competition {
         }
         competition.setMetadataByKey(kv.key, kv.value)
       })
+    }
+
+    if (Array.isArray(competitionData.description)) {
+      competition.setDescription(competitionData.description)
     }
 
     if (Array.isArray(competitionData.contacts)) {
@@ -278,6 +290,10 @@ class Competition {
 
     if (this.#notes !== null) {
       competition.notes = this.#notes
+    }
+
+    if (this.#description !== null) {
+      competition.description = this.#description
     }
 
     if (this.#clubs.length > 0) {
@@ -570,6 +586,26 @@ class Competition {
       throw new Error('Invalid competition notes: must be at least 1 character long')
     }
     this.#notes = notes
+    return this
+  }
+
+  /**
+   * Get the description for this competition
+   *
+   * @returns {Array<string>|null} the description for this competition
+   */
+  getDescription () {
+    return this.#description
+  }
+
+  /**
+   * Set the description for this competition
+   *
+   * @param {Array<string>|null} description The description for this competition
+   * @returns {Competition} The Competition instance
+   */
+  setDescription (description) {
+    this.#description = description
     return this
   }
 
